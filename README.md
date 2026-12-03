@@ -1,4 +1,16 @@
-# The Missing Reel
+# The Last Showing
+
+You are locked in the Orpheum after the final screening. The street exit releases when the missing film is running, aligned and in focus. Try the door, examine the ticket on the light table and use the archive records to find the reel. The evidence changes at midnight UTC. The receipt counts the drawers you opened.
+
+The main URL opens the 3D foyer. A browser without working WebGL 2 automatically gets the same puzzle with a photographic room and interactive work surfaces. Open `last-showing.html?view=still` to try it directly. The earlier footage game opens at `index.html`.
+
+### Foyer artwork
+
+The static floor shadows and pools of wall light are baked offline. The albedo textures, reflection probe and lightweight foyer photograph live in `public/scenery/baked/`. The archive labels, ticket, motor, projected image and exit stay live so their appearance can follow the daily case.
+
+Run `node scripts/bake-foyer.mjs` to regenerate the materials with Playwright Chromium. After starting the local server, run `node scripts/capture-foyer.mjs` to refresh the still room photograph. These are art-authoring steps. A normal game build uses the supplied images. Run `npx playwright test --config=playwright.compat.config.ts` for the cross-engine escape checks.
+
+## The Missing Reel
 
 A daily browser puzzle set in the Orpheum Picture House. Four frames of camera footage have been shuffled. On your first visit, two ticket photos let you try the rule. Compare the four room photos and arrange them from oldest to newest, with the oldest on the left. Tap Check order to submit. If the order is wrong, the game highlights a pair in reverse order and explains the clue. It never tells you the correct order. A correct cut plays a short reconstruction of what happened, with optional sound.
 
@@ -20,7 +32,7 @@ npm ci
 npm run dev -- --host
 ```
 
-`--host` makes Vite print a LAN URL, so you can open the game on a phone on the same network. Open the URL and choose the enter button, which also enables sound.
+`--host` makes Vite print a LAN URL, so you can open the game on a phone on the same network. Open the LAN URL to enter the foyer. Sound starts with your first interaction.
 
 | Command | What it does |
 |---|---|

@@ -1,0 +1,61 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #171112; overscroll-behavior: none; }
+#showing-root { position: fixed; inset: 0; width: 100%; height: 100dvh; overflow: hidden; touch-action: none; }
+#showing-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#showing-hud { position: absolute; inset: 0; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#showing-hud button { pointer-events: auto; position: absolute; box-sizing: border-box; min-width: 44px; min-height: 44px; color: #f3e6c8; background: rgba(23,17,18,.8); border: 1px solid #f3e6c8; border-radius: 6px; font: inherit; }
+#showing-back { width: 44px; height: 44px; top: 8px; left: 8px; padding: 0; }
+#showing-back[hidden], #showing-held[hidden], #showing-menu[hidden] { display: none; }
+#showing-menu-button { top: 8px; right: 8px; padding: 0 12px; }
+#showing-menu { pointer-events: auto; position: absolute; top: 60px; right: 8px; max-width: calc(100% - 16px); }
+#showing-held { position: absolute; left: 8px; bottom: 8px; width: 56px; height: 56px; background: #f3e6c8; opacity: .85; }
+#showing-held[data-held="ticket"] { height: 32px; clip-path: polygon(0 0, 85% 0, 100% 30%, 100% 100%, 0 100%); }
+#showing-held[data-held="reel"] { border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 10px, #000 11px); mask: radial-gradient(circle, transparent 10px, #000 11px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+#showing-opening { position:absolute; bottom:max(8%,36px); width:100%; text-align:center; color:#f4e5c7; font:italic 22px Georgia,serif; text-shadow:0 2px 6px #080606,0 1px 12px #080606; pointer-events:none; }
+#showing-hud button { border:1px solid #806f5b; border-radius:2px; background:#1d1a18df; font:14px Georgia,serif; }
+#showing-menu { background:#211c19f5; color:#f1dbbc; padding:12px; max-width:215px; line-height:1.5; border:1px solid #76644d; }
+#showing-menu button { position:static; white-space:nowrap; padding:0 14px; }
+
+#showing-held[data-held="ticket"] { width:116px; height:44px; color:#5d382a; background:repeating-linear-gradient(90deg,#d0ae7e 0 2px,#dec8a3 2px 5px); transform:rotate(-5deg); margin:0 0 8px 8px; box-shadow:inset 0 0 0 3px #a88359; }
+#showing-held[data-held="ticket"]::after { content:'HOLD TO LIGHT'; display:grid; place-items:center; position:absolute; inset:5px; border:1px solid #895f46; font:700 10px Georgia,serif; letter-spacing:.06em; }
+#showing-menu { display:grid; gap:6px; }
+#showing-menu[hidden] { display:none; }
+
+#showing-opening small { display:block; margin-top:6px; font:14px Georgia,serif; color:#e0d2ba; }
+
+#showing-root::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 48%,transparent 42%,rgba(12,7,11,.25) 100%); }
+#showing-hud, #showing-opening, #showing-fallback { z-index:1; }
+
+#showing-still { position:absolute; inset:0; display:grid; place-items:center; overflow:auto; background:#171418; color:#f0dbaf; font:16px Georgia,serif; }
+#showing-still::before { content:''; position:absolute; inset:0; background:linear-gradient(#16111880,#161118b8),url('/scenery/baked/foyer-still.jpg') center/cover; filter:blur(5px); }
+.still-surface { position:relative; width:min(92vw,66rem); }
+#showing-still button { cursor:pointer; color:inherit; font-family:inherit; }
+#showing-still button:focus-visible { outline:3px solid #fff2be; outline-offset:-3px; }
+#showing-still[data-station=door] .still-surface { width:min(100vw,154vh); aspect-ratio:1080/700; background:url('/scenery/baked/foyer-still.jpg') center/100% 100%; }
+#showing-still[data-station=door] button { position:absolute; border:0; background:transparent; }
+.still-exit { left:45.3%; top:35%; width:8%; height:32%; min-width:30px; }
+.still-exit.unlocked { box-shadow:inset -3px 0 7px #e2f6e6; }
+#showing-still .still-cabinet { left:28.8%; top:52%; width:15.2%; height:24%; background:#493020 url('/scenery/baked/wood.jpg') center/cover; border:3px ridge #66503a; font-size:clamp(8px,1.6vw,16px); }
+.still-projector { left:53%; top:36%; width:20%; height:22%; }
+.still-counter { left:64%; top:59%; width:20%; height:24%; }
+#showing-still .still-ticket, #showing-still .still-paper { background:#f6dba3; color:#4d311b; font:bold 10px Georgia; border:3px double #876c43; }
+.still-ticket { left:46%; top:69%; width:11%; min-height:26px; transform:rotate(-5deg); }
+#showing-still[data-escaped=true] .still-surface { opacity:.15; transition:opacity 1s; }
+.still-glass { display:grid; align-content:space-around; justify-content:center; width:100%; height:min(50vh,290px); background:radial-gradient(#ffeece,#d7bd8e); color:#453329!important; border:12px ridge #665543; box-shadow:0 12px 45px #000a; }
+.still-glass strong { min-height:1.5em; font-size:clamp(26px,6vw,52px); }
+.still-paper { position:absolute; left:43%; bottom:10%; padding:10px; }
+.still-program { text-align:center; padding:.5em; background:#2f231b; }
+.still-drawers { display:grid; grid-template-columns:repeat(3,1fr); padding:6px; gap:3px; background:#281d17; }
+.still-drawer,.still-reel { display:grid; justify-items:center; align-content:center; gap:4px; min-height:min(19vh,104px); background:#55381d url('/scenery/baked/wood.jpg') center/cover; border:3px outset #826248; }
+.still-drawer b,.still-drawer small { background:#d9bf8f; color:#372719; padding:1px 6px; }
+.still-drawer b { font-size:22px; }.still-drawer small:empty {display:none;}
+.still-drawer[aria-expanded=true] { box-shadow:inset 0 12px 24px #130d0b; border-style:inset; }
+.still-reel { font-size:42px; color:#d4c5ab; background:#312b24; }
+.still-screen { height:min(36vh,240px); position:relative; background:radial-gradient(#4d4a47,#272326); overflow:hidden; }
+.still-screen i { position:absolute; top:17%; height:63%; width:16%; transform:translateX(-50%); }
+.registration { left:var(--target-x); border:2px solid #9b9280; }.projection {left:var(--beam-x); border:3px solid #ffe9ba; background:#f5deb522; filter:blur(var(--blur)); opacity:var(--beam);}
+.still-machine { display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:6px; padding:14px 4px; background:#45443b url('/scenery/baked/enamel.jpg') center/cover; }
+.still-machine button { border:2px outset #9e8a67; background:#423c32; min-width:44px; min-height:44px; font-size:22px; }
+.still-machine small { display:block; text-align:center; letter-spacing:.12em; }
+#showing-canvas[hidden] { display:none; }

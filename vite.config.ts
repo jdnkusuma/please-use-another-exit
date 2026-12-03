@@ -6,6 +6,11 @@ export default defineConfig({
     outDir: 'dist',
     target: 'es2020',
     rollupOptions: {
+      input: {
+        main: 'index.html',
+        lastShowing: 'last-showing.html',
+        threeDoor: 'src/legacy/three-door.html',
+      },
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules/three/')) return 'three';

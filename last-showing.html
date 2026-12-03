@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171112"><title>The Last Showing</title>
+<link rel="stylesheet" href="/src/last-showing/last-showing.css">
+</head>
+<body>
+<main id="showing-root">
+<canvas id="showing-canvas" aria-hidden="true"></canvas>
+<div id="showing-hud" role="region" aria-label="Game controls">
+  <button id="showing-back" type="button" aria-label="Back" hidden>Back</button>
+  <button id="showing-menu-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="showing-menu">Menu</button>
+  <div id="showing-menu" role="menu" hidden></div>
+</div>
+<div id="showing-announcer" class="sr-only" aria-live="polite"></div>
+<div id="showing-captions" aria-live="off"></div>
+<div id="showing-fallback" hidden></div>
+<noscript>This game requires JavaScript.</noscript>
+</main>
+<script type="module" src="/src/last-showing/main.ts"></script>
+</body></html>
