@@ -31,7 +31,7 @@ function makeSign(text: string, background = '#263125', color = '#e4ecc1'): THRE
   return texture;
 }
 
-function makeGrain(): THREE.CanvasTexture {
+export function makeGrain(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 128;
   const context = canvas.getContext('2d')!;

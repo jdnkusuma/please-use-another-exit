@@ -9,10 +9,10 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { RunStateManager } from './controller/run-state';
-import { HTMLRenderer } from './renderer/html';
-import { ROOM_CATALOGUE } from './rooms/catalogue';
-import type { DoorId } from './engine/types';
+import { RunStateManager } from '../controller/run-state';
+import { HTMLRenderer } from '../renderer/html';
+import { ROOM_CATALOGUE } from '../rooms/catalogue';
+import type { DoorId } from '../engine/types';
 
 // ---------------------------------------------------------------------------
 // Helpers

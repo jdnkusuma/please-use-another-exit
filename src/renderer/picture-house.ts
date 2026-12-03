@@ -2,7 +2,11 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Piece-built theatre fittings. Batch the static parts by finish to limit draw calls.
-export function dressTheatre(scene: T.Scene) {
+export interface DressOptions { tier?: 'standard' | 'low'; projector?: boolean }
+
+export function dressTheatre(scene: T.Scene, options: DressOptions = {}) {
+  const lowTier = options.tier === 'low';
+  const withProjector = options.projector !== false;
   const brass = new T.MeshStandardMaterial({color:0xad7843,metalness:.5,roughness:.42});
   const iron = new T.MeshStandardMaterial({color:0x252828,metalness:.38,roughness:.6});
   const lacquer = new T.MeshStandardMaterial({color:0x572929,roughness:.34});
@@ -88,22 +92,25 @@ export function dressTheatre(scene: T.Scene) {
     for(const z of [-1.9,.3,2.5,4.7]) place(new T.CylinderGeometry(.087,.087,.07,12),iron,x,3.51,z,Math.PI/2);
   }
   // 35 mm projector on a wheeled stand. Reels rotate around their actual axles.
-  const projector=new T.Group();projector.position.set(3.72,0,-1.23);scene.add(projector);
   const wheels:T.Group[]=[];
-  const housing=new T.Mesh(new T.BoxGeometry(.83,.45,.43),iron);housing.position.y=1.12;projector.add(housing);
-  for(const dx of [-.31,.31]) for(const dz of [-.15,.15]) bar(steel,3.72+dx,.51,-1.23+dz,.047,1,.047);
-  for(const x of [-.30,.30]){
-    const wheel=new T.Group();wheel.position.set(x,1.59,.12);projector.add(wheel);wheels.push(wheel);
-    wheel.add(new T.Mesh(new T.TorusGeometry(.247,.022,7,32),brass));
-    for(let i=0;i<3;i++){const spoke=new T.Mesh(new T.BoxGeometry(.48,.034,.028),brass);spoke.rotation.z=i*Math.PI/3;wheel.add(spoke);}
-    const hub=new T.Mesh(new T.CylinderGeometry(.067,.067,.11,12),iron);hub.rotation.x=Math.PI/2;wheel.add(hub);
-  }
-  for(let i=0;i<6;i++)bar(brass,3.43+i*.068,1.15,-.998,.018,.17,.015);
-  place(new T.CylinderGeometry(.11,.14,.28,16),iron,3.25,1.16,-1.21,0,0,Math.PI/2);
+  let filmLight:T.Mesh<T.ConeGeometry,T.MeshBasicMaterial>|null=null;
+  if(withProjector){
+    const projector=new T.Group();projector.position.set(3.72,0,-1.23);scene.add(projector);
+    const housing=new T.Mesh(new T.BoxGeometry(.83,.45,.43),iron);housing.position.y=1.12;projector.add(housing);
+    for(const dx of [-.31,.31]) for(const dz of [-.15,.15]) bar(steel,3.72+dx,.51,-1.23+dz,.047,1,.047);
+    for(const x of [-.30,.30]){
+      const wheel=new T.Group();wheel.position.set(x,1.59,.12);projector.add(wheel);wheels.push(wheel);
+      wheel.add(new T.Mesh(new T.TorusGeometry(.247,.022,7,32),brass));
+      for(let i=0;i<3;i++){const spoke=new T.Mesh(new T.BoxGeometry(.48,.034,.028),brass);spoke.rotation.z=i*Math.PI/3;wheel.add(spoke);}
+      const hub=new T.Mesh(new T.CylinderGeometry(.067,.067,.11,12),iron);hub.rotation.x=Math.PI/2;wheel.add(hub);
+    }
+    for(let i=0;i<6;i++)bar(brass,3.43+i*.068,1.15,-.998,.018,.17,.015);
+    place(new T.CylinderGeometry(.11,.14,.28,16),iron,3.25,1.16,-1.21,0,0,Math.PI/2);
 
-  const filmLight = new T.Mesh(new T.ConeGeometry(1.04,5.8,20,1,true),
-    new T.MeshBasicMaterial({color:0xffdfab,transparent:true,opacity:.035,side:T.DoubleSide,depthWrite:false}));
-  filmLight.rotation.z=-Math.PI/2;filmLight.position.set(.32,1.16,-1.21);scene.add(filmLight);
+    filmLight = new T.Mesh(new T.ConeGeometry(1.04,5.8,20,1,true),
+      new T.MeshBasicMaterial({color:0xffdfab,transparent:true,opacity:.035,side:T.DoubleSide,depthWrite:false}));
+    filmLight.rotation.z=-Math.PI/2;filmLight.position.set(.32,1.16,-1.21);scene.add(filmLight);
+  }
   // The foyer marquee has a stepped pelmet, opal bulbs and two fan-shaped sconces.
   for(let i=0;i<3;i++) bar(brass,0,3.44+i*.05,-2.59,3.72-i*.27,.035,.15);
   const bulbGeometry = new T.SphereGeometry(.045,8,6);
@@ -115,13 +122,15 @@ export function dressTheatre(scene: T.Scene) {
     rod(holderMat,x,1.65,-2.52,.12,.16);
     place(new T.LatheGeometry([new T.Vector2(.045,0),new T.Vector2(.075,.08),new T.Vector2(.18,.30),new T.Vector2(.18,.35)],12),glass,x,1.73,-2.54);
     for(const tilt of [-.34,0,.34]) place(new T.BoxGeometry(.018,.38,.026),brass,x+tilt*.20,1.89,-2.38,0,0,-tilt);
-    const light=new T.PointLight(0xffa767,1.2,2.3);light.position.set(x,1.96,-2.18);scene.add(light);
+    if(!lowTier){const light=new T.PointLight(0xffa767,1.2,2.3);light.position.set(x,1.96,-2.18);scene.add(light);}
   }
   // Low raking light lets mouldings cast readable shadows across the plaster.
-  const key=new T.SpotLight(0xffc084,65,16,.96,.58,2);
-  key.position.set(-3.05,3.49,1.4);key.target.position.set(.8,1.05,-2.7);
-  key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0015;
-  key.shadow.normalBias=.018;scene.add(key,key.target);
+  if(!lowTier){
+    const key=new T.SpotLight(0xffc084,65,16,.96,.58,2);
+    key.position.set(-3.05,3.49,1.4);key.target.position.set(.8,1.05,-2.7);
+    key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0015;
+    key.shadow.normalBias=.018;scene.add(key,key.target);
+  }
   const wash=new T.PointLight(0xab5862,6.5,8);wash.position.set(3.75,1.35,-.16);scene.add(wash);
 
   // Change the actual set between floors. Archive shelves and pipework share their metalwork.
@@ -175,7 +184,7 @@ export function dressTheatre(scene: T.Scene) {
   return (seconds:number,theme:string) => {
     for(const [name,set] of sets) set.visible = name === theme;
     for(const wheel of wheels) wheel.rotation.z=seconds*(theme==='security'?1.8:.5);
-    filmLight.material.opacity=.034+.005*Math.sin(seconds*4);
+    if(filmLight) filmLight.material.opacity=.034+.005*Math.sin(seconds*4);
   };
 }
 

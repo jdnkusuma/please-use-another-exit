@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Missing Reel: projection-booth paper test sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; font: 10pt/1.35 Georgia, "Times New Roman", serif; color: #111; background: #fff; }
+  .page { width: 277mm; min-height: 190mm; margin: 0 auto; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h1 { font: 700 13pt/1.2 Avenir, Helvetica, Arial, sans-serif; margin: 0 0 1mm; letter-spacing: .04em; }
+  h2 { font: 700 10pt/1.2 Avenir, Helvetica, Arial, sans-serif; margin: 4mm 0 1.5mm; text-transform: uppercase; letter-spacing: .06em; }
+  .sub { margin: 0 0 3mm; font-size: 9pt; color: #333; }
+  .cards { display: grid; grid-template-columns: repeat(4, 66mm); gap: 4mm; }
+  .card { border: .6mm solid #111; border-radius: 3mm; padding: 2.5mm; height: 100mm; display: flex; flex-direction: column; gap: 2mm; }
+  .stamp { display: flex; align-items: center; justify-content: space-between; border-bottom: .3mm solid #111; padding-bottom: 1.5mm; font: 700 11pt/1 Avenir, Helvetica, Arial, sans-serif; letter-spacing: .08em; }
+  .stamp .glyph { font-size: 20pt; line-height: 1; }
+  .direct { border: .3mm solid #555; flex: none; }
+  .direct svg, .glass svg { display: block; width: 100%; height: auto; }
+  .glass { border: .5mm dashed #111; position: relative; flex: none; }
+  .glass-label { font: 700 7pt/1 Avenir, Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .8mm; }
+  .flaps { display: grid; grid-template-columns: repeat(4, 66mm); gap: 4mm; margin-top: 2mm; }
+  .flap-cell { height: 31mm; display: flex; align-items: center; justify-content: center; }
+  .flap { width: 61mm; height: 25mm; border: .4mm dashed #111; background: repeating-linear-gradient(45deg, #d8d8d8, #d8d8d8 1.2mm, #c4c4c4 1.2mm, #c4c4c4 2.4mm); display: flex; align-items: center; justify-content: space-between; padding: 0 4mm; font: 700 8pt/1 Avenir, Helvetica, Arial, sans-serif; letter-spacing: .06em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .flap .glyph { font-size: 16pt; }
+  .cut-note { font-size: 8.5pt; margin-top: 1mm; }
+  .slots { display: flex; gap: 3mm; align-items: center; margin: 1mm 0 1mm; }
+  .slot { width: 22mm; height: 12mm; border-bottom: .4mm solid #111; }
+  .conf { margin-left: 8mm; }
+  .conf .slot { width: 12mm; display: inline-block; vertical-align: bottom; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+  .q { margin: 0 0 1mm; }
+  .lines { height: 20mm; border: .3mm solid #888; }
+  .meta { display: flex; justify-content: space-between; font: 9pt Avenir, Helvetica, Arial, sans-serif; margin-bottom: 2mm; }
+  .blank { display: inline-block; border-bottom: .3mm solid #111; width: 45mm; }
+  .results { border: .6mm solid #111; padding: 3mm 4mm; margin-top: 4mm; break-inside: avoid; }
+  .results .status { font: 700 12pt/1.2 Avenir, Helvetica, Arial, sans-serif; letter-spacing: .04em; }
+  .results p { margin: 1.5mm 0 0; font-size: 9pt; }
+  .tick { display: inline-block; width: 4mm; height: 4mm; border: .3mm solid #111; vertical-align: -.8mm; margin: 0 1mm 0 3mm; }
+  @media screen { body { background: #eee; padding: 8mm 0; } .page { background: #fff; padding: 8mm; box-shadow: 0 0 4mm rgba(0,0,0,.25); margin-bottom: 8mm; } }
+  @media print { .page { padding: 0; } }
+</style>
+</head>
+<body>
+
+<!-- Shared drawing parts. Every card uses the same camera, the same parts and the same style. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="bench">
+      <rect x="0" y="86" width="100" height="14" fill="#e6e6e6" stroke="#111" stroke-width=".8"/>
+      <line x1="0" y1="86" x2="100" y2="86" stroke="#111" stroke-width="1.2"/>
+    </g>
+    <g id="housing">
+      <rect x="8" y="50" width="42" height="14" fill="#cfcfcf" stroke="#111" stroke-width="1"/>
+      <circle cx="53" cy="57" r="5" fill="#fff" stroke="#111" stroke-width="1"/>
+      <circle cx="53" cy="57" r="2.4" fill="#999" stroke="#111" stroke-width=".6"/>
+    </g>
+    <g id="reel">
+      <circle cx="76" cy="28" r="23" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <circle cx="76" cy="28" r="3" fill="#111"/>
+    </g>
+    <g id="beam">
+      <polygon points="58,55 100,43 100,71 58,59" fill="#ffe27a" stroke="#111" stroke-width=".6"/>
+    </g>
+    <g id="lamp-interior">
+      <rect x="8" y="10" width="42" height="38" fill="#f4f4f4" stroke="#111" stroke-width="1"/>
+      <rect x="22" y="24" width="14" height="14" rx="2" fill="#bdbdbd" stroke="#111" stroke-width=".8"/>
+    </g>
+    <g id="bulb-base">
+      <circle cx="29" cy="31" r="4.2" fill="#fff" stroke="#111" stroke-width="1"/>
+      <line x1="25.5" y1="33" x2="32.5" y2="33" stroke="#111" stroke-width="1"/>
+    </g>
+    <g id="door-closed">
+      <rect x="8" y="10" width="42" height="38" fill="#9a9a9a" stroke="#111" stroke-width="1.2"/>
+      <rect x="40" y="26" width="5" height="7" fill="#eee" stroke="#111" stroke-width=".8"/>
+    </g>
+    <g id="door-half">
+      <polygon points="8,10 30,15 30,43 8,48" fill="#9a9a9a" stroke="#111" stroke-width="1.2"/>
+      <rect x="24" y="26" width="4" height="6" fill="#eee" stroke="#111" stroke-width=".8"/>
+    </g>
+    <g id="door-wide">
+      <rect x="1" y="10" width="7" height="38" fill="#9a9a9a" stroke="#111" stroke-width="1.2"/>
+    </g>
+    <g id="seal-whole">
+      <rect x="46" y="10" width="5" height="38" fill="#fff" stroke="#111" stroke-width=".9"/>
+      <line x1="46" y1="22" x2="51" y2="22" stroke="#777" stroke-width=".5"/>
+      <line x1="46" y1="36" x2="51" y2="36" stroke="#777" stroke-width=".5"/>
+    </g>
+    <g id="seal-torn">
+      <path d="M46 10 L51 10 L49.5 18 L52 24 L48.5 31 L51 38 L47.5 47 L46 40 L47.5 33 L45.5 26 L47.5 19 Z" fill="#fff" stroke="#111" stroke-width=".9"/>
+    </g>
+    <g id="hexkey">
+      <path d="M58 78 L58 84 L72 84" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- PAGE 1: the four cards and the four glass covers -->
+<section class="page" id="cards-page">
+  <h1>THE MISSING REEL &nbsp;·&nbsp; projection-booth &nbsp;·&nbsp; paper test sheet</h1>
+  <p class="sub">Print at A4 landscape, 100% scale, backgrounds on. Cut out the four cards if you want to move them about the table. Cut out the four grey glass covers along the dashed lines. Each cover fits over the dashed glass window of the card carrying the same stamp.</p>
+
+  <div class="cards">
+
+    <!-- Card: wheel ■ -->
+    <article class="card" data-stamp="wheel">
+      <div class="stamp"><span>WHEEL</span><span class="glyph" aria-hidden="true">■</span></div>
+      <div class="direct">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Wheel: direct view of the projector lamphouse">
+          <use href="#lamp-interior"/><use href="#bulb-base"/>
+          <use href="#door-half"/>
+          <use href="#seal-torn" transform="translate(-24 0)"/>
+          <use href="#housing"/>
+          <use href="#reel"/>
+          <circle cx="76" cy="28" r="14" fill="#cfcfcf" stroke="#111" stroke-width="1"/>
+          <use href="#bench"/>
+        </svg>
+      </div>
+      <div class="glass-wrap">
+        <p class="glass-label">Housing glass</p>
+        <div class="glass">
+          <svg viewBox="0 0 100 40" role="img" aria-label="Wheel: housing glass, shelf case open and empty">
+            <rect width="100" height="40" fill="#eef4f6"/>
+            <rect x="22" y="22" width="56" height="14" fill="#fff" stroke="#111" stroke-width="1"/>
+            <polygon points="22,22 78,22 74,4 26,4" fill="#cfe4ea" stroke="#111" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card: compass ◆ -->
+    <article class="card" data-stamp="compass">
+      <div class="stamp"><span>COMPASS</span><span class="glyph" aria-hidden="true">◆</span></div>
+      <div class="direct">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Compass: direct view of the projector lamphouse">
+          <use href="#door-closed"/>
+          <use href="#seal-torn"/>
+          <use href="#housing"/>
+          <use href="#beam"/>
+          <use href="#reel"/>
+          <circle cx="76" cy="28" r="21" fill="#cfcfcf" stroke="#111" stroke-width="1"/>
+          <use href="#bench"/>
+        </svg>
+      </div>
+      <div class="glass-wrap">
+        <p class="glass-label">Housing glass</p>
+        <div class="glass">
+          <svg viewBox="0 0 100 40" role="img" aria-label="Compass: housing glass, shelf case open and empty">
+            <rect width="100" height="40" fill="#eef4f6"/>
+            <rect x="22" y="22" width="56" height="14" fill="#fff" stroke="#111" stroke-width="1"/>
+            <polygon points="22,22 78,22 74,4 26,4" fill="#cfe4ea" stroke="#111" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card: thimble ● -->
+    <article class="card" data-stamp="thimble">
+      <div class="stamp"><span>THIMBLE</span><span class="glyph" aria-hidden="true">●</span></div>
+      <div class="direct">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Thimble: direct view of the projector lamphouse">
+          <use href="#door-closed"/>
+          <use href="#seal-whole"/>
+          <use href="#housing"/>
+          <use href="#beam"/>
+          <use href="#reel"/>
+          <circle cx="76" cy="28" r="8" fill="#cfcfcf" stroke="#111" stroke-width="1"/>
+          <use href="#bench"/>
+        </svg>
+      </div>
+      <div class="glass-wrap">
+        <p class="glass-label">Housing glass</p>
+        <div class="glass">
+          <svg viewBox="0 0 100 40" role="img" aria-label="Thimble: housing glass, shelf case closed with a bulb inside">
+            <rect width="100" height="40" fill="#eef4f6"/>
+            <rect x="22" y="12" width="56" height="24" fill="#cfe4ea" stroke="#111" stroke-width="1"/>
+            <circle cx="50" cy="26" r="7" fill="#fff6c8" stroke="#111" stroke-width="1"/>
+            <rect x="46.5" y="31" width="7" height="4" fill="#999" stroke="#111" stroke-width=".6"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card: lantern ▲ -->
+    <article class="card" data-stamp="lantern">
+      <div class="stamp"><span>LANTERN</span><span class="glyph" aria-hidden="true">▲</span></div>
+      <div class="direct">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Lantern: direct view of the projector lamphouse">
+          <use href="#lamp-interior"/><use href="#bulb-base"/>
+          <use href="#door-wide"/>
+          <use href="#seal-torn" transform="translate(-40 0)"/>
+          <use href="#housing"/>
+          <use href="#reel"/>
+          <circle cx="76" cy="28" r="14" fill="#cfcfcf" stroke="#111" stroke-width="1"/>
+          <use href="#bench"/>
+          <use href="#hexkey"/>
+        </svg>
+      </div>
+      <div class="glass-wrap">
+        <p class="glass-label">Housing glass</p>
+        <div class="glass">
+          <svg viewBox="0 0 100 40" role="img" aria-label="Lantern: housing glass, shelf case closed with a bulb inside">
+            <rect width="100" height="40" fill="#eef4f6"/>
+            <rect x="22" y="12" width="56" height="24" fill="#cfe4ea" stroke="#111" stroke-width="1"/>
+            <circle cx="50" cy="26" r="7" fill="#fff6c8" stroke="#111" stroke-width="1"/>
+            <rect x="46.5" y="31" width="7" height="4" fill="#999" stroke="#111" stroke-width=".6"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <h2>Glass covers (cut out along the dashed line)</h2>
+  <div class="flaps">
+    <div class="flap-cell"><div class="flap"><span>GLASS COVER</span><span class="glyph" aria-hidden="true">●</span></div></div>
+    <div class="flap-cell"><div class="flap"><span>GLASS COVER</span><span class="glyph" aria-hidden="true">■</span></div></div>
+    <div class="flap-cell"><div class="flap"><span>GLASS COVER</span><span class="glyph" aria-hidden="true">▲</span></div></div>
+    <div class="flap-cell"><div class="flap"><span>GLASS COVER</span><span class="glyph" aria-hidden="true">◆</span></div></div>
+  </div>
+  <p class="cut-note">Round 1: lay each cover over the glass window of the card with the same stamp. Round 2: lift the covers.</p>
+</section>
+
+<!-- PAGE 2: rounds, questions, results -->
+<section class="page" id="rounds-page">
+  <h1>THE MISSING REEL &nbsp;·&nbsp; projection-booth &nbsp;·&nbsp; answer sheet</h1>
+  <div class="meta"><span>Player: <span class="blank"></span></span><span>Observer: <span class="blank"></span></span><span>Date: <span class="blank" style="width:30mm"></span></span></div>
+
+  <h2>Round 1: covers on</h2>
+  <p class="q">Arrange the four cards in the order you believe it happened. Write the stamp of each card, left to right.</p>
+  <div class="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+    <div class="conf">Confidence 1 to 5: <span class="slot"></span></div></div>
+
+  <h2>Round 2: covers off</h2>
+  <p class="q">Lift the covers. Rearrange if you want. Write the stamps again.</p>
+  <div class="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+    <div class="conf">Confidence 1 to 5: <span class="slot"></span></div></div>
+
+  <h2>Questions (write the player's own words)</h2>
+  <div class="answers">
+    <div><p class="q">1. Which two cards could you not put in order at first? Why?</p><div class="lines"></div></div>
+    <div><p class="q">2. What did you notice in the glass? What did it change?</p><div class="lines"></div></div>
+    <div><p class="q">3. Did you order by stamp, by position on the table, or by guessing?</p><div class="lines"></div></div>
+    <div><p class="q">4. Say the contradiction you would give a friend who got it wrong.</p><div class="lines"></div></div>
+  </div>
+
+  <div class="results">
+    <div class="status">Result: PENDING</div>
+    <p>Leave PENDING until a player has been observed. Record only what was seen and heard. Do not fill this in from the design or from memory.</p>
+    <p>Round 1 ended with two orders in play: <span class="tick"></span>yes <span class="tick"></span>no <span class="tick"></span>not observed
+       &nbsp;&nbsp; Round 2 ended on one order: <span class="tick"></span>yes <span class="tick"></span>no <span class="tick"></span>not observed</p>
+    <p>Observer notes: <span class="blank" style="width:190mm"></span></p>
+  </div>
+</section>
+
+</body>
+</html>
