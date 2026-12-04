@@ -1,0 +1,60 @@
+{
+ "wall_clock_ms": 11890,
+ "timeline": [
+  {
+   "t_ms": 151,
+   "label": "page loaded (unlit board)"
+  },
+  {
+   "t_ms": 1953,
+   "label": "tap 1-place-A (r0 c0)"
+  },
+  {
+   "t_ms": 3757,
+   "label": "settled: A lit down column 0, row 0 stops at brick"
+  },
+  {
+   "t_ms": 3757,
+   "label": "tap 2-place-B-overlap (r3 c1)"
+  },
+  {
+   "t_ms": 5562,
+   "label": "settled: A and B overlap at (3,0)"
+  },
+  {
+   "t_ms": 5562,
+   "label": "tap 3-remove-A (r0 c0)"
+  },
+  {
+   "t_ms": 7365,
+   "label": "settled: dark only where B does not reach; (3,0) stays lit"
+  },
+  {
+   "t_ms": 7365,
+   "label": "tap 4-conflict-C (r3 c4)"
+  },
+  {
+   "t_ms": 9184,
+   "label": "conflict held (curtain twitch, silhouette, sill marks)"
+  },
+  {
+   "t_ms": 9184,
+   "label": "tap 5-remove-C (r3 c4)"
+  },
+  {
+   "t_ms": 10988,
+   "label": "marks cleared"
+  },
+  {
+   "t_ms": 11890,
+   "label": "end"
+  }
+ ],
+ "frames": {
+  "A": [],
+  "B": [],
+  "removeA": [],
+  "C": [],
+  "removeC": []
+ }
+}

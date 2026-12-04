@@ -12,7 +12,7 @@ for (const c of LAUNCH_SET) {
     test('entry, start, wrong cut, solve, reveal, share', async ({ page, context }) => {
       page.setDefaultTimeout(8000);
       await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => undefined);
-      await page.goto(`/?case=${c.caseId}`);
+      await page.goto(`/missing-reel.html?case=${c.caseId}`);
 
       // Entry_Screen: title, no Stamp, strip inert.
       const entry = page.locator('#reel-entry');
@@ -86,7 +86,7 @@ for (const c of LAUNCH_SET) {
 }
 
 test('a new player can try the ticket pair, compare a real photo and move it', async ({ page }) => {
-  await page.goto('/?case=lobby-leak');
+  await page.goto('/missing-reel.html?case=lobby-leak');
   await page.locator('#reel-entry .primary').click();
   const sample = page.locator('.ticket-example');
   await sample.getByRole('button', { name: 'Photo of a torn ticket' }).click();

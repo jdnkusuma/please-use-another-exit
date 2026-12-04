@@ -1,0 +1,1215 @@
+{
+ "wall_clock_ms": 12166,
+ "timeline": [
+  {
+   "t_ms": 54,
+   "label": "page loaded (unlit board)"
+  },
+  {
+   "t_ms": 1856,
+   "label": "tap 1-place-A (r0 c0)"
+  },
+  {
+   "t_ms": 2077,
+   "label": "frame mobile-390x844-touch-1-place-A-120ms.png"
+  },
+  {
+   "t_ms": 2133,
+   "label": "frame mobile-390x844-touch-1-place-A-260ms.png"
+  },
+  {
+   "t_ms": 3659,
+   "label": "settled: A lit down column 0, row 0 stops at brick"
+  },
+  {
+   "t_ms": 3752,
+   "label": "tap 2-place-B-overlap (r3 c1)"
+  },
+  {
+   "t_ms": 3966,
+   "label": "frame mobile-390x844-touch-2-place-B-overlap-120ms.png"
+  },
+  {
+   "t_ms": 4033,
+   "label": "frame mobile-390x844-touch-2-place-B-overlap-260ms.png"
+  },
+  {
+   "t_ms": 5555,
+   "label": "settled: A and B overlap at (3,0)"
+  },
+  {
+   "t_ms": 5601,
+   "label": "tap 3-remove-A (r0 c0)"
+  },
+  {
+   "t_ms": 5807,
+   "label": "frame mobile-390x844-touch-3-remove-A-120ms.png"
+  },
+  {
+   "t_ms": 5865,
+   "label": "frame mobile-390x844-touch-3-remove-A-260ms.png"
+  },
+  {
+   "t_ms": 7404,
+   "label": "settled: dark only where B does not reach; (3,0) stays lit"
+  },
+  {
+   "t_ms": 7500,
+   "label": "tap 4-conflict-C (r3 c4)"
+  },
+  {
+   "t_ms": 7727,
+   "label": "frame mobile-390x844-touch-4-conflict-C-120ms.png"
+  },
+  {
+   "t_ms": 7784,
+   "label": "frame mobile-390x844-touch-4-conflict-C-260ms.png"
+  },
+  {
+   "t_ms": 9303,
+   "label": "conflict held (curtain twitch, silhouette, sill marks)"
+  },
+  {
+   "t_ms": 9383,
+   "label": "tap 5-remove-C (r3 c4)"
+  },
+  {
+   "t_ms": 9600,
+   "label": "frame mobile-390x844-touch-5-remove-C-120ms.png"
+  },
+  {
+   "t_ms": 9665,
+   "label": "frame mobile-390x844-touch-5-remove-C-260ms.png"
+  },
+  {
+   "t_ms": 11187,
+   "label": "marks cleared"
+  },
+  {
+   "t_ms": 12166,
+   "label": "end"
+  }
+ ],
+ "frames": {
+  "A": [
+   {
+    "file": "mobile-390x844-touch-1-place-A-120ms.png",
+    "target_ms": 120,
+    "layers": {
+     "0,0": {
+      "edge": 0.45,
+      "amber": 0.77,
+      "sill": 0.31
+     },
+     "0,1": {
+      "edge": 0.38,
+      "amber": 0.21,
+      "sill": 0
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0.38,
+      "amber": 0.21,
+      "sill": 0
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0.09,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   },
+   {
+    "file": "mobile-390x844-touch-1-place-A-260ms.png",
+    "target_ms": 260,
+    "layers": {
+     "0,0": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "0,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.38
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.53,
+      "sill": 0.13
+     },
+     "3,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,0": {
+      "edge": 0.32,
+      "amber": 0.13,
+      "sill": 0
+     },
+     "4,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   }
+  ],
+  "B": [
+   {
+    "file": "mobile-390x844-touch-2-place-B-overlap-120ms.png",
+    "target_ms": 120,
+    "layers": {
+     "0,0": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "0,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 0.77,
+      "sill": 0.31
+     },
+     "3,2": {
+      "edge": 0.38,
+      "amber": 0.21,
+      "sill": 0
+     },
+     "3,3": {
+      "edge": 0.09,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,1": {
+      "edge": 0.38,
+      "amber": 0.21,
+      "sill": 0
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   },
+   {
+    "file": "mobile-390x844-touch-2-place-B-overlap-260ms.png",
+    "target_ms": 260,
+    "layers": {
+     "0,0": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "0,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.38
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 0.53,
+      "sill": 0.13
+     },
+     "4,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   }
+  ],
+  "removeA": [
+   {
+    "file": "mobile-390x844-touch-3-remove-A-120ms.png",
+    "target_ms": 120,
+    "layers": {
+     "0,0": {
+      "edge": 0,
+      "amber": 0.23,
+      "sill": 0.69
+     },
+     "0,1": {
+      "edge": 0.07,
+      "amber": 0.59,
+      "sill": 0.6
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0.07,
+      "amber": 0.59,
+      "sill": 0.6
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0.36,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   },
+   {
+    "file": "mobile-390x844-touch-3-remove-A-260ms.png",
+    "target_ms": 260,
+    "layers": {
+     "0,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0.22
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,0": {
+      "edge": 0.13,
+      "amber": 0.67,
+      "sill": 0.6
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   }
+  ],
+  "C": [
+   {
+    "file": "mobile-390x844-touch-4-conflict-C-120ms.png",
+    "target_ms": 120,
+    "layers": {
+     "0,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0.09,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0.37,
+      "amber": 0.21,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 0.95,
+      "sill": 0.72
+     },
+     "4,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0.37,
+      "amber": 0.21,
+      "sill": 0
+     }
+    }
+   },
+   {
+    "file": "mobile-390x844-touch-4-conflict-C-260ms.png",
+    "target_ms": 260,
+    "layers": {
+     "0,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0.45,
+      "amber": 0.53,
+      "sill": 0.13
+     },
+     "1,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.38
+     },
+     "2,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "4,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     }
+    }
+   }
+  ],
+  "removeC": [
+   {
+    "file": "mobile-390x844-touch-5-remove-C-120ms.png",
+    "target_ms": 120,
+    "layers": {
+     "0,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "1,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0.36,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "2,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0.07,
+      "amber": 0.59,
+      "sill": 0.6
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 0.85,
+      "sill": 0.88
+     },
+     "4,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0.07,
+      "amber": 0.59,
+      "sill": 0.6
+     }
+    }
+   },
+   {
+    "file": "mobile-390x844-touch-5-remove-C-260ms.png",
+    "target_ms": 260,
+    "layers": {
+     "0,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "0,4": {
+      "edge": 0,
+      "amber": 0.27,
+      "sill": 0.47
+     },
+     "1,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,1": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "1,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0.22
+     },
+     "2,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,2": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "2,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "3,0": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,1": {
+      "edge": 0.45,
+      "amber": 1,
+      "sill": 1
+     },
+     "3,2": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,3": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "3,4": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,0": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,1": {
+      "edge": 0.45,
+      "amber": 0.8,
+      "sill": 0.6
+     },
+     "4,3": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     },
+     "4,4": {
+      "edge": 0,
+      "amber": 0,
+      "sill": 0
+     }
+    }
+   }
+  ]
+ }
+}

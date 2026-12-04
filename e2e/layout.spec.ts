@@ -83,7 +83,7 @@ async function expectLayout(page: Page, state: string): Promise<Box[]> {
 }
 
 async function enterAndStart(page: Page, caseId: string): Promise<void> {
-  await page.goto(`/?case=${caseId}`);
+  await page.goto(`/missing-reel.html?case=${caseId}`);
   await page.locator('#reel-entry').getByRole('button', { name: 'Enter' }).click();
   await page.locator('#reel-intro').getByRole('button', { name: 'Start' }).click();
   await expect(page.locator('#reel-dock')).toBeVisible();
@@ -121,7 +121,7 @@ for (const c of LAUNCH_SET) {
     test('controls meet size, gap, dock and overflow limits in every state; rotation preserves state', async ({ page }) => {
       page.setDefaultTimeout(8000);
       const vp = page.viewportSize()!;
-      await page.goto(`/?case=${c.caseId}`);
+      await page.goto(`/missing-reel.html?case=${c.caseId}`);
 
       await expectLayout(page, 'entry');
       await page.locator('#reel-entry').getByRole('button', { name: 'Enter' }).click();
@@ -196,7 +196,7 @@ for (const c of LAUNCH_SET) {
     });
 
     test('safe-area padding is declared for the foreground controls', async ({ page }) => {
-      await page.goto(`/?case=${c.caseId}`);
+      await page.goto(`/missing-reel.html?case=${c.caseId}`);
       const css = await page.evaluate(() =>
         Array.from(document.styleSheets).flatMap((s) => Array.from(s.cssRules)).map((r) => r.cssText).join('\n'));
       for (const side of ['bottom', 'left', 'right']) expect(css).toContain(`env(safe-area-inset-${side}`);

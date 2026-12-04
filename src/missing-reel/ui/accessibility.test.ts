@@ -6,7 +6,7 @@ import { createEntryView } from './entry-view';
 import { createHudView, HELP_KEYS } from './hud-view';
 import { createResultView } from './result-view';
 import { createStripView } from './strip-view';
-import html from '../../../index.html?raw';
+import html from '../../../missing-reel.html?raw';
 
 
 // vitest returns an empty string for ?raw on .css, so read the file directly (no @types/node in this project).
@@ -199,7 +199,7 @@ describe('strip: roving tabindex, labels, announcements, Undo (Requirements 5.13
   });
 });
 
-describe('index.html landmarks', () => {
+describe('missing-reel.html landmarks', () => {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   it('has a main landmark and a language', () => {
     expect(doc.documentElement.lang).toBe('en');

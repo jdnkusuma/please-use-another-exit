@@ -39,7 +39,7 @@ for (const nightly of [false,true]) test(nightly ? 'Daily archive to street exit
   }
   const {row,column} = night.ticketHoles;
   page.setDefaultTimeout(10_000);
-  await page.goto(nightly ? '/' : '/?night=one');
+  await page.goto(nightly ? '/last-showing.html' : '/last-showing.html?night=one');
   const root = page.locator('#showing-root');
   await page.waitForFunction(
     () => (window as unknown as { __lastShowing?: unknown }).__lastShowing !== undefined || !document.getElementById('showing-fallback')?.hidden,

@@ -1,0 +1,42 @@
+[
+ {
+  "browser": "webkit",
+  "w": 1440,
+  "h": 900,
+  "scrollW": 1440,
+  "scrollH": 902,
+  "lastRowBottom": 749,
+  "controlsBottom": 902,
+  "houseW": 439
+ },
+ {
+  "browser": "webkit",
+  "w": 1280,
+  "h": 720,
+  "scrollW": 1280,
+  "scrollH": 722,
+  "lastRowBottom": 592,
+  "controlsBottom": 722,
+  "houseW": 336
+ },
+ {
+  "browser": "webkit",
+  "w": 390,
+  "h": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "lastRowBottom": 672,
+  "controlsBottom": 814,
+  "houseW": 390
+ },
+ {
+  "browser": "webkit",
+  "w": 320,
+  "h": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "lastRowBottom": 445,
+  "controlsBottom": 551,
+  "houseW": 256
+ }
+]

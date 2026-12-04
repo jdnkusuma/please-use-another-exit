@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        missingReel: 'missing-reel.html',
         lastShowing: 'last-showing.html',
         threeDoor: 'src/legacy/three-door.html',
       },

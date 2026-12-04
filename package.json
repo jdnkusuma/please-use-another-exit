@@ -9,7 +9,10 @@
     "test": "vitest --run",
     "test:e2e": "playwright test",
     "test:watch": "vitest",
-    "test:coverage": "vitest --run --coverage"
+    "test:coverage": "vitest --run --coverage",
+    "calendar:generate": "node scripts/calendar-generate.mjs",
+    "calendar:extend": "node scripts/calendar-extend.mjs",
+    "bake:porchlight": "node scripts/bake-porchlight.mjs"
   },
   "keywords": [],
   "author": "",
@@ -17,10 +20,12 @@
   "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "fast-check": "^4.11.0",
     "jsdom": "^29.1.1",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

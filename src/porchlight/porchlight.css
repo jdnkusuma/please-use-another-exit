@@ -1,0 +1,644 @@
+/* Porchlight: palette tokens, page shell, and the three window states. */
+:root {
+  --ink: #131827; /* sky, deepest shadow */
+  --slate: #394459; /* moon-facing surfaces */
+  --plum: #42333f; /* brick */
+  --parchment: #ead9b6; /* lettering, wax */
+  --honey: #edac58; /* candlelit rooms */
+  --core: #fff0be; /* flame cores and strongest highlights only */
+  --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--parchment); }
+body { min-height: 100svh; -webkit-text-size-adjust: 100%; }
+
+/* ---------- stage (task 12.1) ----------
+   One viewport-sized grid. No max-width column and no overflow clipping of content: the House is
+   sized from the viewport, so the document never needs to scroll on desktop or on a normal phone.
+   Phone scenes that cannot fit a 256 px wide House (height under ~480 px, or high zoom) let the
+   stage grow past the viewport and the page scrolls instead. */
+#porchlight-root.stage {
+  --ar: 0.5695; /* house width / height = ART.W / ART.H */
+  --in-t: env(safe-area-inset-top, 0px);
+  --in-r: env(safe-area-inset-right, 0px);
+  --in-b: env(safe-area-inset-bottom, 0px);
+  --in-l: env(safe-area-inset-left, 0px);
+  position: relative;
+  display: grid;
+  min-height: 100dvh;
+  padding: var(--in-t) var(--in-r) var(--in-b) var(--in-l);
+  /* phone: 96 px band (title 52 + controls 44), then the House pushed to the bottom */
+  --band: 96px;
+  /* phone: when the House is width-limited the leftover height becomes sky above the moon; the title band
+     is centred in that sky instead of hugging the top edge. 0 when there is no spare room. */
+  --top-off: max(0px, min(84px, calc((100svh - var(--in-t) - var(--in-b) - var(--house-w) / var(--ar) * 0.91 - 156px) / 2)));
+  --house-w: max(256px, min(calc(100vw - var(--in-l) - var(--in-r)), calc((100svh - var(--band) - var(--in-t) - var(--in-b)) * var(--ar))));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 52px 44px minmax(0, 1fr);
+}
+.stage > .backdrop { position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 0; }
+.stage > :not(.backdrop) { position: relative; z-index: 1; }
+/* the Title_Block overlaps the top of the House frame on short phones; its buttons must stay tappable */
+.stage > .title-block { z-index: 2; }
+/* the premise is lettering over the art, not a grid item (the rule above would put it in the grid flow) */
+.stage > .premise { position: absolute; z-index: 2; }
+
+/* Baked street (task 13.1, scripts/bake-porchlight.mjs). The image is registered to the House frame:
+   the house box sits at a fixed place inside it (SCENES in ui/backdrop-art.ts), so the image is scaled
+   from the House size, not "cover". Phone: house box 520/900 of the image width, standing on the bottom
+   edge. Desktop: house box 1056/1080 of the height, centred, centre at 56% of the width. The
+   background colour covers any strip a very wide or very short viewport leaves uncovered. */
+.backdrop {
+  background-color: #0b111d;
+  background-repeat: no-repeat;
+  background-image: url('/porchlight/street-phone.jpg');
+  background-size: max(calc(var(--house-w) * 900 / 520), 100%) auto;
+  background-position: 50% calc(100% - var(--in-b));
+}
+
+.stage > .house {
+  grid-column: 1; grid-row: 3; align-self: end; justify-self: center;
+  width: var(--house-w); margin: 0;
+}
+/* Title_Block (task 12.2): one fixed-size region (phone: the 96 px top band). It holds the title and
+   imprint, or the receipt after a win, plus Help/Sound and the action row (Skip, Share, switch day). */
+.stage > .title-block {
+  grid-column: 1; grid-row: 1 / span 2; position: relative; top: var(--top-off); height: 96px; padding: 4px 8px 0; overflow: visible;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 52px 44px; align-items: center;
+}
+.title-block .tb-head { grid-column: 1 / -1; grid-row: 1; min-width: 0; overflow: hidden; outline: none; }
+.title-block .controls { grid-column: 1 / -1; grid-row: 2; }
+.title-block .tb-actions { display: contents; }
+.title-block .tb-actions:not(:has(button)) { display: none; }
+.title-block .tb-switch, .title-block .share-slot { display: contents; }
+/* with actions present the band changes shape: Help and Sound go to the corners of row 1 */
+.title-block[data-compact] .tb-head { grid-column: 2; }
+.title-block[data-compact] .controls { display: contents; }
+.title-block[data-compact] .controls button { grid-row: 1; font-size: 12px; padding: 0 6px; }
+.title-block[data-compact] .controls button:first-child { grid-column: 1; }
+.title-block[data-compact] .controls button:last-child { grid-column: 3; }
+.title-block[data-compact] .tb-actions { display: flex; grid-column: 1 / -1; grid-row: 2; justify-content: center; align-items: center; gap: 8px; }
+.title-block[data-compact] .tb-switch, .title-block[data-compact] .share-slot { display: flex; align-items: center; margin: 0; min-height: 0; }
+.title-block .share-status { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; background: var(--ink); z-index: 4; }
+.title-block .share-text { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 4; margin: 0; background: var(--ink); }
+.title-block .imprint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* receipt: book-jacket lettering between two hairlines, no card, no fill */
+.title-block[data-face='receipt'] .tb-head { text-align: center; }
+.title-block[data-face='receipt'] .result-title { margin: 0; font: 400 clamp(12px, 4.1vw, 15px) / 1.15 var(--serif); letter-spacing: 0.1em; white-space: nowrap; text-transform: uppercase; }
+.title-block[data-face='receipt'] .result-meta { margin: 1px 0 0; font-size: 12px; line-height: 1.1; }
+.title-block[data-face='receipt'] .tb-head::before, .title-block[data-face='receipt'] .tb-head::after {
+  content: ''; display: block; height: 1px; background: color-mix(in srgb, var(--parchment) 40%, transparent); margin: 0 12%;
+}
+.title-block[data-face='receipt'] .tb-head::before { margin-bottom: 2px; }
+.title-block[data-face='receipt'] .tb-head::after { margin-top: 2px; }
+
+.title-block { text-align: center; }
+.title-block h1 {
+  margin: 0;
+  font: 400 24px / 1.1 var(--serif);
+  letter-spacing: 0.14em;
+  color: var(--parchment);
+}
+.title-block .imprint {
+  margin: 2px 0 0;
+  font: italic 400 12px / 1.3 var(--serif);
+  letter-spacing: 0.06em;
+  color: var(--parchment);
+  opacity: 0.72;
+}
+
+/* the House frame: aspect-locked; facade art, fx art and hit buttons share its coordinate system */
+.house { position: relative; display: block; width: 100%; }
+.house svg { display: block; width: 100%; height: auto; }
+/* layer order inside the frame: baked facade, live art, fx, hit buttons */
+.house > .facade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.house > .house-art { position: relative; z-index: 1; }
+symbol { overflow: visible; }
+
+/* Transparent window buttons laid over the art; positions are set inline (percent of the shared viewBox). */
+.hit-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.win-btn {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* desktop / laptop: full-viewport stage, House near optical centre (slightly right), title region left, scenery right */
+@media (min-width: 1024px) and (min-height: 600px) {
+  #porchlight-root.stage {
+    height: 100dvh; min-height: 0;
+    --house-h: calc(100dvh - 24px - var(--in-t) - var(--in-b));
+    --house-w: calc(var(--house-h) * var(--ar));
+    --top-off: 0px;
+    --house-cx: 56%; /* required 50 to 62 % of the width */
+    --side-w: calc(56% - var(--house-w) / 2);
+    grid-template-columns: var(--side-w) var(--house-w) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto minmax(0, 1fr);
+    column-gap: 0;
+    /* the House column starts at 56% - house-w/2, so its centre is at 56% */
+    padding-left: 0; padding-right: 0;
+  }
+  .backdrop {
+    background-image: url('/porchlight/street-desktop.jpg');
+    background-size: max(calc(var(--house-h) * 1920 / 1056), 100%) auto;
+    background-position: 56% 50%;
+  }
+  .stage > .house { grid-column: 2; grid-row: 1 / -1; align-self: center; width: var(--house-w); }
+  /* Title_Block: fixed-size region left of the House, vertically centred; content never changes its size */
+  .stage > .title-block {
+    grid-column: 1; grid-row: 1 / -1; align-self: center; height: 300px; padding: 0 12px; overflow: visible;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 14px; grid-template-rows: none;
+  }
+  .stage > .title-block .tb-head { flex: none; width: 100%; padding-top: 40px; }
+  .stage > .title-block .tb-actions, .stage > .title-block[data-compact] .tb-actions { display: flex; order: 2; gap: 12px; justify-content: center; align-items: flex-start; min-height: 44px; flex-wrap: wrap; }
+  .stage > .title-block .tb-actions:not(:has(button)) { display: flex; }
+  .stage > .title-block .tb-switch, .stage > .title-block .share-slot { display: block; position: static; margin: 0; min-height: 0; }
+  .stage > .title-block .controls, .stage > .title-block[data-compact] .controls { display: flex; order: 3; padding: 0; }
+  .stage > .title-block[data-compact] .controls button { font-size: 14px; padding: 0 14px; }
+  .stage > .title-block h1 { font-size: clamp(34px, 3.6vw, 52px); }
+  .stage > .title-block .imprint { margin-top: 8px; font-size: 15px; white-space: normal; }
+  .stage > .title-block[data-face='receipt'] .result-title { font-size: clamp(20px, 2vw, 28px); letter-spacing: 0.18em; }
+  .stage > .title-block[data-face='receipt'] .result-meta { margin-top: 8px; font-size: 16px; }
+  .stage > .title-block[data-face='receipt'] .tb-head::before, .stage > .title-block[data-face='receipt'] .tb-head::after { margin-left: 18%; margin-right: 18%; }
+  .stage > .title-block[data-face='receipt'] .tb-head::before { margin-bottom: 12px; }
+  .stage > .title-block[data-face='receipt'] .tb-head::after { margin-top: 12px; }
+  .stage > .title-block .share-status { position: absolute; top: auto; left: 12px; right: 12px; bottom: 0; transform: none; white-space: normal; background: none; text-align: center; }
+  .stage > .title-block .share-text { top: 100%; }
+  .premise { left: 0 !important; right: auto !important; width: var(--side-w); top: auto !important; bottom: 10%; }
+  .premise-line { white-space: normal; font-size: 17px; }
+  .premise-links { justify-content: center; }
+}
+
+.controls { display: flex; justify-content: center; gap: 8px; }
+.controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--parchment) 35%, transparent);
+  border-radius: 0;
+  color: var(--parchment);
+  font: 500 14px / 1 var(--sans);
+  letter-spacing: 0.04em;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* keyboard focus on a window: a parchment hairline frame inside the reveal, not a button outline */
+.win-btn:focus { outline: none; }
+.win-btn:focus-visible { outline: none; box-shadow: none; }
+.win-btn:focus-visible::after {
+  content: ''; position: absolute; left: 20%; top: 26.5%; width: 60%; height: 51%;
+  border: 1.5px solid var(--parchment); box-shadow: 0 0 0 1px var(--ink), inset 0 0 0 1px color-mix(in srgb, var(--ink) 70%, transparent);
+  pointer-events: none;
+}
+:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+
+/* ---------- window states ----------
+   Three states that differ by value as well as hue (check in grayscale):
+   unlit  = near-black cool glass, faint curtain, nothing on the sill
+   lit    = dimmer honey room, dark furniture, curtain, EMPTY sill, no spill
+   candle = full honey room with a glow, ivory wax candle on a dark ledge, honey sill rim, warm spill on the masonry below */
+.win .l-edge, .win .l-amber, .win .l-sill, .win .l-candle, .win .sill-warm { opacity: 0; }
+.win .l-cool { opacity: 1; }
+.spill { opacity: 0; pointer-events: none; transition: opacity 140ms linear 40ms; }
+.spill[data-state='candle'] { opacity: 1; }
+
+/* Light wave (ui/wave.ts): view.ts sets data-state, data-from (N/E/S/W/X) and --wd (this window's delay in ms).
+   Opacity only. A window receiving light brightens the edge facing the source first, then the room, then the
+   sill, all inside WAVE_FADE_MS (200 ms) after --wd. The same delays run when the light withdraws. Cool glass,
+   curtain and furniture stay underneath, so nothing but opacity ever changes. */
+.win .l-edge  { transition: opacity 80ms linear var(--wd, 0ms); }
+.win .l-amber { transition: opacity 100ms linear calc(var(--wd, 0ms) + 40ms); }
+.win .l-sill  { transition: opacity 120ms linear calc(var(--wd, 0ms) + 80ms); }
+.house.wave-off .win .l-edge, .house.wave-off .win .l-amber, .house.wave-off .win .l-sill, .house.wave-off .spill, .house.wave-off .win .l-candle { transition: none; }
+.win .l-edge rect { display: none; }
+.win[data-from='N'] .l-edge .e-N, .win[data-from='S'] .l-edge .e-S,
+.win[data-from='W'] .l-edge .e-W, .win[data-from='E'] .l-edge .e-E { display: inline; }
+/* the light's own window (X) has no facing side: the whole rim warms */
+.win[data-from='X'] .l-edge rect { display: inline; }
+
+.win .sil-fill { fill: var(--ink); }
+.win .sil-line { stroke: var(--ink); fill: none; }
+/* unlit: cool glass, a faint curtain silhouette, and a barely-there room */
+.win .l-cool .curtain { fill: var(--parchment); fill-opacity: 0.2; }
+.win .l-cool .sil { opacity: 0.55; }
+.win[data-state='unlit'] .rail { opacity: 0.8; }
+.win[data-state='unlit'] .l-rim { opacity: 0.75; }
+
+/* lit by someone else's candle: amber room, dark furniture against it, EMPTY sill */
+.win .l-amber .curtain { fill: var(--plum); fill-opacity: 0.78; }
+.win .l-amber .sil { opacity: 0.9; }
+.win .l-amber .sil-fill { fill: var(--plum); }
+.win .l-amber .sil-line { stroke: var(--plum); }
+.win[data-state='lit'] .l-edge { opacity: 0.45; }
+.win[data-state='lit'] .l-amber { opacity: 0.8; }
+.win[data-state='lit'] .l-sill { opacity: 0.6; }
+.win[data-state='candle'] .l-edge { opacity: 0.45; }
+.win[data-state='candle'] .l-amber { opacity: 1; }
+.win[data-state='candle'] .l-sill { opacity: 1; }
+.win .l-glow { opacity: 0; }
+
+/* candle: wax, wick and flame on the sill, plus a little extra glow around the flame */
+.win[data-state='candle'] .l-candle, .win[data-state='candle'] .sill-warm { opacity: 1; }
+/* wax and wick appear on the very next frame (no transition into the candle state) and go with a short fade */
+.win .l-candle { transition: opacity 90ms linear 40ms; }
+.win[data-state='candle'] .l-candle { transition: none; }
+.win[data-state='candle'] .l-glow { opacity: 1; }
+
+/* numbered bricks: carved/painted lettering on the wall, never a control */
+.clue { pointer-events: none; }
+.clue[data-exceeded='0'] .clue-x { display: none; }
+.house-art, .house-art * { -webkit-user-select: none; user-select: none; }
+
+/* ---------- fx layer: a second svg over the art, outside the grain filter ----------
+   Only opacity and transform are animated here, so the filtered art is not repainted per frame. */
+.house .fx-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+/* Candle contact (ui/fx.ts). The wax and wick are in the art and show the moment data-state is 'candle'.
+   The flame is the fx layer: sparks 0-80 ms, catch 80-200 ms (thin and tall), settle 200-400 ms (a little
+   overshoot, then a lean toward the upper-left light), then the steady flicker. Opacity and transform only.
+   The base style of .fl-body is the settled flame, so reduced motion (no animation) shows it at once. */
+.fx-art .fl-body { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(-3deg); animation: flame-ignite 400ms ease-out backwards; }
+.fx-art .fl-flick {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame-flicker 1.9s ease-in-out infinite;
+  animation-delay: var(--fl-delay, 0s);
+}
+.fx-art .fl-glow { animation: glow-breathe 2.6s ease-in-out infinite; animation-delay: var(--fl-delay, 0s); }
+.fx-art .fl-glow-in { animation: glow-catch 400ms linear backwards; }
+.fx-art .fl-spark { animation: spark-fly 80ms ease-out both; }
+.fx-art .steady .fl-body, .fx-art .steady .fl-glow-in { animation: none; }
+.fx-art .steady .fl-sparks { display: none; }
+@keyframes flame-ignite {
+  0%, 20% { transform: scale(0.1, 0.1) rotate(0deg); opacity: 0; }
+  50% { transform: scale(0.8, 1.3) rotate(0deg); opacity: 1; }
+  75% { transform: scale(1.08, 0.95) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1, 1) rotate(-3deg); opacity: 1; }
+}
+@keyframes glow-catch { 0%, 20% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes spark-fly { from { opacity: 1; transform: translate(0, 0); } to { opacity: 0; transform: translate(var(--sx), var(--sy)); } }
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  22% { transform: scale(0.94, 1.07) rotate(-2deg); opacity: 0.94; }
+  47% { transform: scale(1.05, 0.95) rotate(1.5deg); opacity: 1; }
+  71% { transform: scale(0.97, 1.05) rotate(-1deg); opacity: 0.95; }
+}
+@keyframes glow-breathe { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+/* removal: the flame shrinks into the wick and a faint wisp drifts up (ghost removed after SNUFF_MS) */
+.fx-art .sn-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: snuff-flame 130ms ease-in both; }
+.fx-art .sn-wisp { transform-box: fill-box; transform-origin: 50% 100%; animation: snuff-wisp 280ms ease-out 50ms both; }
+@keyframes snuff-flame { from { transform: rotate(-3deg) scale(1, 1); opacity: 1; } to { transform: rotate(-3deg) scale(0.2, 0.08); opacity: 0; } }
+@keyframes snuff-wisp { from { transform: translateY(0) scaleY(0.4); opacity: 0; } 25% { opacity: 1; } to { transform: translateY(-3px) scaleY(1); opacity: 0; } }
+
+/* conflict: the curtain is dragged back and the figure steps in; both are opacity/transform only */
+.fx-art .cm-drape { transform-box: view-box; transform-origin: 11px 16px; animation: drape-back 220ms ease-out var(--cd, 0ms) both; }
+.fx-art .cm-figure { animation: figure-in 220ms ease-out var(--cd, 0ms) both; }
+.fx-art .scratch-fx { animation: figure-in 160ms ease-out var(--cd, 0ms) both; }
+@keyframes drape-back { from { transform: scaleX(2.1); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes figure-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ambient: a faint attic flicker or a distant figure, a few seconds, once in a long while */
+.fx-art .amb-fx { animation: amb-life 3200ms ease-in-out both; }
+.fx-art .amb-flicker .amb-pane { animation: amb-flick 700ms steps(2, end) 3 both; }
+.fx-art .amb-who { animation: amb-walk 2000ms ease-in-out 600ms both; }
+@keyframes amb-life { 0% { opacity: 0; } 20%, 75% { opacity: 0.5; } 100% { opacity: 0; } }
+@keyframes amb-flick { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@keyframes amb-walk { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+/* ---------- ending (task 4.4): opacity/transform only, on the fx layer ---------- */
+.fx-art .curtain-fx .cu-panel { transform-box: view-box; animation: curtain-shut 320ms ease-in-out both; animation-delay: inherit; }
+.fx-art .curtain-fx .cu-l { transform-origin: 11px 0; }
+.fx-art .curtain-fx .cu-r { transform-origin: 49px 0; }
+.fx-art .curtain-fx .cu-glow { animation: glow-in 320ms ease-in both; animation-delay: inherit; }
+.fx-art .curtain-fx.static .cu-panel, .fx-art .curtain-fx.static .cu-glow { animation: none; }
+@keyframes glow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes curtain-shut { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.fx-art .attic-in { animation: attic-in 400ms ease-out both; }
+.fx-art .attic-in .hand-fx { transform-box: view-box; transform-origin: 0 0; animation: hand-wave 0.8s ease-in-out 400ms 3 both; }
+@keyframes attic-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hand-wave { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(18deg); } }
+.fx-art .static .hand-fx { transform: rotate(8deg); }
+[data-win-phase] .win-btn { pointer-events: none; }
+.skip-btn,
+.switch-btn {
+  min-width: 44px; min-height: 44px; padding: 0 18px; background: none; border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--parchment) 35%, transparent);
+  color: var(--parchment); font: 500 14px / 1 var(--sans); letter-spacing: 0.04em;
+}
+.result-title { margin: 6px 0 0; font: 400 22px / 1.2 var(--serif); letter-spacing: 0.06em; color: var(--parchment); }
+.result-meta { margin: 4px 0 0; font: italic 400 14px / 1.3 var(--serif); letter-spacing: 0.06em; color: var(--parchment); opacity: 0.72; }
+.share-slot { min-height: 44px; margin-top: 10px; }
+/* hidden tab: every idle animation holds still */
+.fx-art.paused *, .fx-art.paused { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .win .l-edge, .win .l-amber, .win .l-sill, .win .l-candle, .spill { transition: none; }
+  .fx-art .fl-sparks { display: none; }
+  .fx-art .fl-body, .fx-art .fl-flick, .fx-art .fl-glow-in, .fx-art .fl-glow, .fx-art .cm-drape, .fx-art .cm-figure, .fx-art .scratch-fx { animation: none; }
+  .fx-art .fx-ambient { display: none; }
+  .fx-art .curtain-fx .cu-panel, .fx-art .curtain-fx .cu-glow, .fx-art .attic-in, .fx-art .attic-in .hand-fx { animation: none; }
+}
+
+.share-btn {
+  min-width: 96px; min-height: 44px; padding: 0 18px; background: none; border: 0; border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--parchment) 35%, transparent);
+  color: var(--parchment); font: 500 14px / 1 var(--sans); letter-spacing: 0.04em;
+}
+.share-status { margin: 8px 0 0; min-height: 18px; font: 400 13px / 1.3 var(--sans); color: var(--parchment); opacity: 0.8; }
+.share-text {
+  display: block; box-sizing: border-box; width: min(100%, 280px); margin: 6px auto 0; padding: 8px;
+  background: rgba(0, 0, 0, 0.35); color: var(--parchment); border: 1px solid color-mix(in srgb, var(--parchment) 35%, transparent);
+  font: 400 13px / 1.4 var(--sans); resize: none;
+}
+/* ---------- premise, Help and Practice (task 7.9): lettering and pages, not panels ---------- */
+.premise {
+  position: absolute; left: 0; right: 0; top: calc(var(--in-t, 0px) + 74px); z-index: 2; padding: 0 20px; text-align: center;
+  pointer-events: none; /* the windows underneath stay tappable */
+}
+.premise-line { margin: 0 0 2px; font: italic 400 17px / 1.25 var(--serif); letter-spacing: 0.04em; color: var(--parchment); text-shadow: 0 1px 6px var(--ink), 0 0 12px var(--ink); }
+.premise-links { margin: 4px 0 0; display: flex; justify-content: center; gap: 4px; }
+.premise-link {
+  pointer-events: auto; min-width: 44px; min-height: 44px; padding: 0 14px; background: none; border: 0;
+  color: var(--parchment); font: 500 13px / 1 var(--sans); letter-spacing: 0.06em; text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--parchment) 45%, transparent); text-underline-offset: 5px;
+  text-shadow: 0 1px 6px var(--ink);
+}
+.page-overlay { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: var(--ink); display: flex; justify-content: center; }
+.page {
+  width: min(100%, 440px); margin: 18px 14px; padding: 26px 22px 18px; align-self: flex-start;
+  border-top: 1px solid color-mix(in srgb, var(--parchment) 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--parchment) 40%, transparent);
+  color: var(--parchment); font-family: var(--serif);
+}
+.page h2 { margin: 0 0 14px; text-align: center; font: 400 22px / 1.2 var(--serif); letter-spacing: 0.12em; }
+.page-lede { margin: 0 0 14px; text-align: center; font: italic 400 16px / 1.4 var(--serif); }
+.rules { margin: 0 0 14px; padding-left: 1.6em; font: 400 16px / 1.45 var(--serif); }
+.rules li { margin: 0 0 9px; padding-left: 4px; }
+.rules li::marker { font-style: italic; color: var(--honey); }
+.page-done { margin: 0 0 8px; min-height: 22px; text-align: center; font: italic 400 15px / 1.4 var(--serif); opacity: 0.85; }
+.page-actions { display: flex; justify-content: center; gap: 12px; padding-top: 6px; }
+.page-link {
+  min-width: 44px; min-height: 44px; padding: 0 14px; background: none; border: 0; color: var(--parchment);
+  font: 500 14px / 1 var(--sans); letter-spacing: 0.04em; text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--parchment) 45%, transparent); text-underline-offset: 5px;
+}
+.practice-stage .house { width: min(78%, 250px); margin: 0 auto 8px; }
+@media (max-height: 640px) { .premise { top: 54px; } .page { margin-top: 8px; padding-top: 16px; } .page h2 { margin-bottom: 8px; } .rules li { margin-bottom: 6px; } }
+/* revision after screenshot review: two-line premise clear of the chimney; Help fits a small phone */
+.premise { padding: 0 6px; }
+.premise-line { font-size: 14.5px; letter-spacing: 0.02em; white-space: nowrap; }
+.premise-links { margin-top: 0; justify-content: flex-end; gap: 0; padding-right: 2px; }
+.premise-link { padding: 0 9px; }
+.rules { font-size: 15px; line-height: 1.4; }
+.rules li { margin-bottom: 6px; }
+.page { padding-top: 16px; }
+.page-lede { font-size: 15px; margin-bottom: 10px; }
+.page-done { font-size: 14px; }
+
+/* Phone and small screens: the first-play premise takes the title row of the 96 px band (the title is
+   hidden until it is dismissed). Help and Sound stay on the left of the controls row, Practice and Skip
+   on the right of the same row, so nothing overlaps and the moon, chimney and windows stay uncovered. */
+@media not all and (min-width: 1024px) and (min-height: 600px) {
+  .stage > .title-block:has(~ .premise) .tb-head { visibility: hidden; }
+  .stage > .title-block:has(~ .premise) .controls { justify-content: flex-start; gap: 0; }
+  .stage > .title-block:has(~ .premise) .controls button { padding: 0 8px; }
+  .stage > .premise {
+    top: calc(var(--in-t, 0px) + var(--top-off, 0px)); left: var(--in-l, 0px); right: var(--in-r, 0px); height: 96px; padding: 4px 8px 0;
+    display: grid; grid-template-rows: 52px 44px; align-items: center;
+  }
+  .premise-text { grid-row: 1; }
+  .premise-line { font-size: 13px; line-height: 1.25; letter-spacing: 0.01em; white-space: nowrap; margin: 0; }
+  .premise-links { grid-row: 2; margin: 0; justify-content: flex-end; padding-right: 0; }
+  .premise-link { padding: 0 6px; }
+}
+
+/* Progress_Readout and Caption_Slot (porchlight-three-knocks task 2.2) */
+.readout-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  text-align: center;
+}
+.readout {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 15px; /* longest string fits 288px at 320 wide */
+  line-height: 20px;
+  height: 20px;
+  color: var(--parchment);
+}
+.caption-slot {
+  margin: 2px 0 0;
+  height: 36px; /* fixed: two lines, never moves the board */
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--parchment);
+}
+.readout-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Plate inspection: one static dashed outline, identical in every state. No animation or glow. */
+[data-inspected] { outline: 2px dashed currentColor; outline-offset: 2px; animation: none; }
+
+/* Plate buttons (ui/plate-view.ts): engraved numeral, socket row, latch. 44x44 CSS px minimum. */
+.plate {
+  box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0; margin: 0;
+  background: color-mix(in srgb, var(--ink) 55%, #3a3226); border: 1px solid color-mix(in srgb, var(--parchment) 45%, transparent);
+  border-radius: 3px; color: var(--parchment); cursor: pointer; touch-action: manipulation;
+  display: block; line-height: 0;
+}
+.plate .plate-art { display: block; width: 100%; height: 100%; min-width: 44px; min-height: 44px; overflow: visible; }
+.plate .plate-numeral { fill: var(--parchment); font-family: var(--serif); }
+.plate .zero-glyph { stroke: var(--parchment); }
+.plate .socket { stroke: var(--parchment); stroke-width: 1.2; }
+.plate .socket-hollow { fill: none; }
+.plate .socket-filled { fill: var(--honey); stroke: var(--honey); }
+.plate .socket-cracked circle { fill: var(--honey); stroke: var(--parchment); stroke-width: 1.2; }
+.plate .socket-cracked path { stroke: var(--ink); }
+.plate .latch line, .plate .latch circle { stroke: var(--parchment); fill: var(--parchment); }
+.plate .latch-bar { transition: transform 150ms ease-out; }
+.plate .latch-bolt { fill: var(--honey); stroke: var(--honey); }
+@media (prefers-reduced-motion: reduce) { .plate .latch-bar { transition: none; } }
+
+/* ---------- result block and practice (task 7.4) ---------- */
+.result-slot { text-align: center; color: var(--parchment); }
+.result-slot[hidden] { display: none; }
+.result-slot .result-line { margin: 4px 0 0; font: italic 400 14px / 1.3 var(--serif); opacity: 0.8; }
+.result-slot .result-text { margin: 4px 0; font: 400 16px / 1.3 var(--serif); letter-spacing: 0.04em; user-select: text; }
+.result-slot .finish-practice { min-width: 44px; min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--parchment); border-radius: 3px; color: var(--parchment); font: inherit; cursor: pointer; touch-action: manipulation; }
+.result-slot .share-slot { display: inline-flex; flex-direction: column; align-items: center; }
+.result-slot .share-btn { min-width: 44px; min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--parchment); border-radius: 3px; color: var(--parchment); font: inherit; cursor: pointer; touch-action: manipulation; }
+.result-slot .share-status { margin: 2px 0 0; font: italic 400 13px / 1.2 var(--serif); }
+.result-slot .share-text { width: 100%; box-sizing: border-box; }
+.result-slot .practice-label { margin: 4px 0; display: inline-flex; align-items: center; gap: 8px; font: 400 14px / 1.3 var(--serif); letter-spacing: 0.1em; text-transform: uppercase; }
+.result-slot .result-marks { display: inline-flex; gap: 6px; }
+.result-slot .door-mark { width: 12px; height: 12px; border: 1.5px solid var(--parchment); border-radius: 50%; box-sizing: border-box; }
+.result-slot .door-mark.spent { background: var(--parchment); opacity: 0.5; }
+.result-slot .practice-complete { margin: 4px 0 0; font: italic 400 14px / 1.3 var(--serif); }
+
+/* anchored Snuff_Confirmation (task 7.3): sits in the hit layer, at least 44x44 CSS px */
+.snuff-confirm {
+  position: absolute; z-index: 4; box-sizing: border-box;
+  min-width: 44px; min-height: 44px; max-width: min(92vw, 20rem);
+  padding: 8px 14px; margin: 0;
+  font: inherit; font-size: 0.95rem; line-height: 1.2; text-align: center; white-space: normal;
+  color: var(--parchment); background: var(--ink); border: 1.5px solid var(--parchment); border-radius: 6px;
+  pointer-events: auto; cursor: pointer; touch-action: manipulation;
+}
+.snuff-confirm:focus-visible { outline: 2px solid var(--parchment); outline-offset: 2px; }
+
+/* Pencil toggle and marks (ui/pencil.ts). 44x44 CSS px minimum; on/off differ by icon shape, not color alone. */
+.pencil-slot { display: flex; align-items: center; gap: 8px; }
+.pencil-toggle {
+  box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--parchment); border: 1.5px dashed color-mix(in srgb, var(--parchment) 60%, transparent);
+  border-radius: 6px; cursor: pointer; touch-action: manipulation;
+}
+.pencil-toggle[aria-pressed="true"] { border-style: solid; border-width: 2.5px; }
+.pencil-toggle[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.pencil-toggle:focus-visible { outline: 2px solid var(--parchment); outline-offset: 2px; }
+.pencil-label { font: italic 400 14px / 1 var(--serif); color: var(--parchment); }
+.pencil-label[hidden] { display: none; }
+.win-btn .pencil-mark { position: absolute; left: 30%; top: 36%; width: 40%; height: 40%; color: var(--parchment); opacity: 0.85; pointer-events: none; }
+.pencil-on .win-btn:focus-visible::after { border-width: 2.5px; }
+/* ---------- Door_Marks (ui/door-marks.ts, task 8.1) ----------
+   Three marks over the door at the foot of the House. Each is at least 24x24 CSS px (320x568 included).
+   Unspent: open ring. Spent: filled ring with a strike line. Shape and fill differ, not color alone. */
+.house > .door-marks {
+  position: absolute; z-index: 3; left: 50%; top: calc(556 / 604 * 100%);
+  transform: translate(-50%, -50%);
+  display: flex; gap: 2px; align-items: center; justify-content: center;
+  color: var(--parchment); pointer-events: none;
+}
+.door-mark { display: inline-block; box-sizing: border-box; min-width: 24px; min-height: 24px; width: 24px; height: 24px; }
+.door-mark svg { display: block; width: 100%; height: 100%; }
+.door-mark.spent { opacity: 0.9; }
+.result-slot .door-mark { width: 14px; height: 14px; min-width: 14px; min-height: 14px; border: 0; background: none; border-radius: 0; opacity: 1; }
+
+/* ---------- Street_Scene Visitor_Layers (ui/scene.ts, task 8.5) ----------
+   Six layers in the House frame, outside the puzzle grid (the grid ends at 526/604 of the height): the lamp pool in the
+   sky band above the wall, the rest in the door strip below the grid, left and right of the Door_Marks (38 to 62 %).
+   pointer-events: none, so no layer takes a tap meant for a Window or Plate. One data-pose attribute drives every
+   layer through opacity and transform only (300 ms). Reduced_Motion and the first paint after a load are instant. */
+.house > .street-scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.street-scene .visitor-layer {
+  position: absolute; pointer-events: none; opacity: 0; box-sizing: border-box;
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+.street-scene[data-instant] .visitor-layer { transition: none; }
+@media (prefers-reduced-motion: reduce) { .street-scene .visitor-layer { transition: none; } }
+
+/* lamp-pool: the streetlamp across the road, lit only in pose-quiet */
+.vl-lamp-pool { left: 76%; top: 3%; width: 21%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, rgba(237, 172, 88, 0.75), rgba(237, 172, 88, 0)); }
+/* gate: closed bars on the left of the door; swings open (scaleX) from pose-gate on */
+.vl-gate { left: 2%; top: 88%; width: 24%; height: 9%; border: 2px solid var(--slate); border-width: 0 2px; background: repeating-linear-gradient(90deg, var(--slate) 0 2px, transparent 2px 7px); transform-origin: left center; }
+/* shoes: two shoes behind the closed gate */
+.vl-shoes { left: 8%; top: 94%; width: 12%; height: 3%; background: radial-gradient(ellipse at 25% 50%, var(--ink) 0 38%, transparent 40%), radial-gradient(ellipse at 75% 50%, var(--ink) 0 38%, transparent 40%); }
+/* coat: tall dark coat inside the garden, seen from pose-gate; at least 48 CSS px tall at 320 x 568 */
+.vl-coat { left: 8%; top: 88%; width: 8%; height: 12%; min-height: 48px; border-radius: 40% 40% 6% 6%; background: var(--ink); box-shadow: 0 0 0 1px var(--slate); }
+/* glass-print: wet handprint on the porch side of the door glass */
+.vl-glass-print { left: 28%; top: 88%; width: 8%; height: 6%; border-radius: 45% 45% 40% 40%; background: radial-gradient(closest-side, rgba(234, 217, 182, 0.7), rgba(234, 217, 182, 0.15)); }
+/* handle: porch handle, turned from inside in pose-inside, at rest when locked out */
+.vl-handle { left: 64%; top: 90%; width: 7%; height: 2%; border-radius: 2px; background: var(--parchment); transform-origin: left center; }
+
+/* pose-quiet: lamp lit, gate closed */
+.street-scene[data-pose='pose-quiet'] .vl-lamp-pool { opacity: 1; }
+.street-scene[data-pose='pose-quiet'] .vl-gate,
+.street-scene[data-pose='pose-shoes'] .vl-gate { opacity: 1; }
+/* pose-shoes: lamp dark, shoes behind the closed gate */
+.street-scene[data-pose='pose-shoes'] .vl-shoes { opacity: 1; }
+/* pose-gate: gate open, coat in the garden */
+.street-scene[data-pose='pose-gate'] .vl-gate,
+.street-scene[data-pose='pose-glass'] .vl-gate,
+.street-scene[data-pose='pose-inside'] .vl-gate,
+.street-scene[data-pose='pose-locked-out'] .vl-gate { opacity: 1; transform: scaleX(0.2); }
+.street-scene[data-pose='pose-gate'] .vl-coat { opacity: 1; }
+/* pose-glass: coat gone, handprint stays until the night ends */
+.street-scene[data-pose='pose-glass'] .vl-glass-print { opacity: 1; }
+/* pose-inside: handle turned from inside */
+.street-scene[data-pose='pose-inside'] .vl-handle { opacity: 1; transform: rotate(35deg); }
+/* pose-locked-out: handle at rest, still silhouette outside the door (coat layer) */
+.street-scene[data-pose='pose-locked-out'] .vl-handle { opacity: 1; }
+.street-scene[data-pose='pose-locked-out'] .vl-coat { opacity: 1; left: 76%; transform: none; }
+
+/* escape performance (task 8.6): deadbolt, one handle press with the bolt unmoved, Skip */
+.door-bolt { position: absolute; left: 56%; top: 91%; width: 5%; height: 1.6%; border-radius: 2px; background: var(--parchment); opacity: 0; pointer-events: none; transition: opacity 250ms ease-out, transform 250ms ease-out; }
+.street-scene[data-pose='pose-locked-out'] .door-bolt { opacity: 1; transform: translateX(8px); }
+.street-scene[data-perf='start'] .door-bolt { transform: none; transition: none; }
+.street-scene[data-perf='handle'] .vl-handle { animation: porch-handle-press 360ms ease-in-out; }
+@keyframes porch-handle-press { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .door-bolt { transition: none; }
+  .street-scene[data-perf='handle'] .vl-handle { animation: none; }
+}
+/* Knock sequence cause display (ui/scene.ts, task 9.1): drawn over the House, never takes a tap, static marks only
+   (no shake, no flash). Reduced_Motion shows the same marks with no fade. */
+.house > .cause-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; animation: cause-in 120ms ease-out; }
+@keyframes cause-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .house > .cause-fx { animation: none; } }
+.perf-skip { min-width: 44px; min-height: 44px; font: inherit; }
+/* Loss performance (task 9.2): handle turns from inside, House floors go dark top-down, one-line caption */
+.street-scene[data-perf='turn'] .vl-handle { animation: porch-handle-turn 200ms ease-out; }
+@keyframes porch-handle-turn { from { transform: rotate(0deg); } to { transform: rotate(35deg); } }
+.house > .lost-dark { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.lost-dark .lost-dark-win { fill: #131827; fill-opacity: 0.88; opacity: 0; transition: opacity 150ms ease-out; }
+.lost-dark .lost-dark-win[data-on] { opacity: 1; }
+.perf-caption { margin: 0 0 4px; text-align: center; font: italic 400 17px / 1.25 var(--serif); color: var(--parchment); }
+@media (prefers-reduced-motion: reduce) {
+  .street-scene[data-perf='turn'] .vl-handle { animation: none; }
+  .lost-dark .lost-dark-win { transition: none; }
+}
+
+/* ---------- layout and viewport budget (porchlight-three-knocks task 10.1) ----------
+   Requirements 4.13, 9.13, 13.9, 13.10, 13.11. Measured in Chromium at 320x568, 390x844, 1280x720, 1440x900.
+   Phone: the Progress_Readout, the fixed-height Caption_Slot, the Pencil toggle and the result block are laid
+   over the sky band above the roof (no hit target lives there), below the 96 px Title_Block band, so the document
+   never grows past the viewport. Desktop: they stack in the free column right of the House. */
+@media not all and (min-width: 1024px) and (min-height: 600px) {
+  .stage > .readout-wrap {
+    --stack-top: calc(var(--in-t, 0px) + var(--top-off, 0px) + 98px);
+    position: absolute; top: var(--stack-top); left: var(--in-l, 0px); right: calc(var(--in-r, 0px) + 56px);
+    width: auto; padding: 0 8px; z-index: 2; pointer-events: none;
+    text-shadow: 0 1px 5px var(--ink), 0 0 10px var(--ink);
+  }
+  .stage > .pencil-slot { position: absolute; top: var(--stack-top, 0); right: calc(var(--in-r, 0px) + 8px); z-index: 2; }
+  .stage > .readout-wrap ~ .pencil-slot { top: calc(var(--in-t, 0px) + var(--top-off, 0px) + 98px); }
+  .stage > .readout-wrap ~ .result-slot {
+    position: absolute; top: calc(var(--in-t, 0px) + var(--top-off, 0px) + 160px);
+    left: var(--in-l, 0px); right: var(--in-r, 0px); z-index: 2; padding: 0 8px;
+    text-shadow: 0 1px 5px var(--ink), 0 0 10px var(--ink);
+  }
+  /* the Pencil state is carried by the dashed/solid border and the icon; the text label would widen the slot */
+  .pencil-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .result-slot .result-line, .result-slot .result-text, .result-slot .practice-label, .result-slot .practice-complete { margin: 0; line-height: 18px; }
+  .result-slot .result-text { font-size: 14px; }
+  .result-slot .finish-practice { margin-top: 2px; }
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  .stage > .readout-wrap { grid-column: 3; grid-row: 2; justify-self: start; width: min(320px, calc(100% - 24px)); margin-left: 24px; padding: 0; text-align: left; }
+  .stage > .pencil-slot { grid-column: 3; grid-row: 3; justify-self: start; margin: 8px 0 0 24px; }
+  .stage > .result-slot { grid-column: 3; grid-row: 4; justify-self: start; width: min(320px, calc(100% - 24px)); margin: 8px 0 0 24px; text-align: left; }
+  .stage > .result-slot .result-text { font-size: 15px; }
+}

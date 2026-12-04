@@ -1,0 +1,1538 @@
+[
+ {
+  "tag": "chromium 1440x900 load",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1440x900 -> resize 1280x720",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1440x900 -> resize 390x844",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1440x900 -> resize 320x568",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1440x900 -> swap 900x1440",
+  "vw": 900,
+  "vh": 1440,
+  "scrollW": 900,
+  "scrollH": 1440,
+  "bodyScrollH": 1440,
+  "scene": "phone",
+  "house": {
+   "x": 67,
+   "w": 765,
+   "h": 1344,
+   "cxPct": 50,
+   "bottom": 1440
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 1266,
+  "minWin": [
+   "133.5",
+   "146.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1440x900 -> swap back",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1280x720 load",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1280x720 -> resize 1440x900",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1280x720 -> resize 390x844",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1280x720 -> resize 320x568",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1280x720 -> swap 720x1280",
+  "vw": 720,
+  "vh": 1280,
+  "scrollW": 720,
+  "scrollH": 1280,
+  "bodyScrollH": 1280,
+  "scene": "phone",
+  "house": {
+   "x": 23,
+   "w": 674,
+   "h": 1184,
+   "cxPct": 50,
+   "bottom": 1280
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 1127,
+  "minWin": [
+   "117.6",
+   "129.4"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 1280x720 -> swap back",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 390x844 load",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 390x844 -> resize 1440x900",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 390x844 -> resize 1280x720",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 390x844 -> resize 320x568",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 390x844 -> swap 844x390",
+  "vw": 844,
+  "vh": 390,
+  "scrollW": 844,
+  "scrollH": 545,
+  "bodyScrollH": 545,
+  "scene": "phone",
+  "house": {
+   "x": 294,
+   "w": 256,
+   "h": 449,
+   "cxPct": 50,
+   "bottom": 545
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": true,
+  "bottomRowBottom": 332,
+  "minWin": [
+   "44.6",
+   "49.1"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 390x844 -> swap back",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 320x568 load",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 320x568 -> resize 1440x900",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 320x568 -> resize 1280x720",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 320x568 -> resize 390x844",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 320x568 -> swap 568x320",
+  "vw": 568,
+  "vh": 320,
+  "scrollW": 568,
+  "scrollH": 545,
+  "bodyScrollH": 545,
+  "scene": "phone",
+  "house": {
+   "x": 156,
+   "w": 256,
+   "h": 449,
+   "cxPct": 50,
+   "bottom": 545
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": true,
+  "bottomRowBottom": 262,
+  "minWin": [
+   "44.6",
+   "49.1"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "chromium 320x568 -> swap back",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1440x900 load",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1440x900 -> resize 1280x720",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1440x900 -> resize 390x844",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1440x900 -> resize 320x568",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1440x900 -> swap 900x1440",
+  "vw": 900,
+  "vh": 1440,
+  "scrollW": 900,
+  "scrollH": 1440,
+  "bodyScrollH": 1440,
+  "scene": "phone",
+  "house": {
+   "x": 67,
+   "w": 765,
+   "h": 1344,
+   "cxPct": 50,
+   "bottom": 1440
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 1266,
+  "minWin": [
+   "133.5",
+   "146.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1440x900 -> swap back",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "phone",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1280x720 load",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1280x720 -> resize 1440x900",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1280x720 -> resize 390x844",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1280x720 -> resize 320x568",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1280x720 -> swap 720x1280",
+  "vw": 720,
+  "vh": 1280,
+  "scrollW": 720,
+  "scrollH": 1280,
+  "bodyScrollH": 1280,
+  "scene": "phone",
+  "house": {
+   "x": 23,
+   "w": 674,
+   "h": 1184,
+   "cxPct": 50,
+   "bottom": 1280
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 1127,
+  "minWin": [
+   "117.6",
+   "129.4"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 1280x720 -> swap back",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 390x844 load",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 390x844 -> resize 1440x900",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 390x844 -> resize 1280x720",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 390x844 -> resize 320x568",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 390x844 -> swap 844x390",
+  "vw": 844,
+  "vh": 390,
+  "scrollW": 844,
+  "scrollH": 545,
+  "bodyScrollH": 545,
+  "scene": "phone",
+  "house": {
+   "x": 294,
+   "w": 256,
+   "h": 449,
+   "cxPct": 50,
+   "bottom": 545
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": true,
+  "bottomRowBottom": 332,
+  "minWin": [
+   "44.6",
+   "49.1"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 390x844 -> swap back",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 320x568 load",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 320x568 -> resize 1440x900",
+  "vw": 1440,
+  "vh": 900,
+  "scrollW": 1440,
+  "scrollH": 900,
+  "bodyScrollH": 900,
+  "scene": "desktop",
+  "house": {
+   "x": 557,
+   "w": 499,
+   "h": 876,
+   "cxPct": 56,
+   "bottom": 888
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 775,
+  "minWin": [
+   "87.0",
+   "95.7"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 320x568 -> resize 1280x720",
+  "vw": 1280,
+  "vh": 720,
+  "scrollW": 1280,
+  "scrollH": 720,
+  "bodyScrollH": 720,
+  "scene": "desktop",
+  "house": {
+   "x": 519,
+   "w": 396,
+   "h": 696,
+   "cxPct": 56,
+   "bottom": 708
+  },
+  "title": "left-of-house",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 618,
+  "minWin": [
+   "69.1",
+   "76.0"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 320x568 -> resize 390x844",
+  "vw": 390,
+  "vh": 844,
+  "scrollW": 390,
+  "scrollH": 844,
+  "bodyScrollH": 844,
+  "scene": "phone",
+  "house": {
+   "x": 0,
+   "w": 390,
+   "h": 685,
+   "cxPct": 50,
+   "bottom": 844
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 756,
+  "minWin": [
+   "68.0",
+   "74.8"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 320x568 -> swap 568x320",
+  "vw": 568,
+  "vh": 320,
+  "scrollW": 568,
+  "scrollH": 545,
+  "bodyScrollH": 545,
+  "scene": "phone",
+  "house": {
+   "x": 156,
+   "w": 256,
+   "h": 449,
+   "cxPct": 50,
+   "bottom": 545
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": true,
+  "bottomRowBottom": 262,
+  "minWin": [
+   "44.6",
+   "49.1"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ },
+ {
+  "tag": "webkit 320x568 -> swap back",
+  "vw": 320,
+  "vh": 568,
+  "scrollW": 320,
+  "scrollH": 568,
+  "bodyScrollH": 568,
+  "scene": "phone",
+  "house": {
+   "x": 26,
+   "w": 269,
+   "h": 472,
+   "cxPct": 50,
+   "bottom": 568
+  },
+  "title": "above/overlap",
+  "windows": 21,
+  "hitsOk": 21,
+  "winsInside": true,
+  "scrolls": false,
+  "bottomRowBottom": 507,
+  "minWin": [
+   "46.9",
+   "51.6"
+  ],
+  "controlsInside": true,
+  "controlsMin": [
+   "60.8",
+   "44.0"
+  ],
+  "fails": []
+ }
+]
