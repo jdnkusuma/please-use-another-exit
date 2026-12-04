@@ -326,7 +326,7 @@ Every test task below verifies a mandatory requirement or a mandatory property, 
   - [x] 13.7 Checkpoint - Ensure all tests pass
     - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 14. Phase 2: Calendar generation, full verification, then wiring
+- [x] 14. Phase 2: Calendar generation, full verification, then wiring
   - [x] 14.1 Generate and commit the 365-night Calendar
     - Run the Generator and Deduction_Solver across all nights from the Launch_Date; fail closed on any attempt-limit exhaustion
     - _Requirements: 16.1, 17.7_
@@ -347,11 +347,11 @@ Every test task below verifies a mandatory requirement or a mandatory property, 
   - [x] 14.7 Write Playwright tests for distinct daily boards and Legacy_Run reopening
     - Two dates one week apart show different Boards; an unfinished v1 save reopens its Legacy_Board unscored with no cross-board Candle leakage
     - _Requirements: 22.16, 22.17_
-  - [-] 14.8 Write the Phase 2 evidence write-up
+  - [x] 14.8 Write the Phase 2 evidence write-up
     - Append to `.kiro/specs/porchlight-three-knocks/evidence/`: Calendar verification results, extension command output, Playwright results; report only what was observed
     - _Requirements: 22.18, 22.19, 22.20, 22.25_
 
-- [ ] 15. Final checkpoint - Ensure all tests pass
+- [x] 15. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

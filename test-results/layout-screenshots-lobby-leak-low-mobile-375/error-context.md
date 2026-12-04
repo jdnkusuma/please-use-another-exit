@@ -1,0 +1,229 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: layout.spec.ts >> screenshots lobby-leak low
+- Location: e2e/layout.spec.ts:237:5
+
+# Error details
+
+```
+TimeoutError: locator.click: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('#reel-entry').getByRole('button', { name: 'Enter' })
+    - locator resolved to <button type="button" class="primary">Enter</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+
+```
+
+# Page snapshot
+
+```yaml
+- main [ref=e2]:
+  - region "Enter the game" [ref=e5]:
+    - generic [ref=e6]: Orpheum Picture House
+    - heading "The Missing Reel" [level=1] [ref=e7]
+    - paragraph [ref=e8]: Four photos from one night are out of order. Put them in time order, oldest on the left, to see what the camera missed.
+    - button "Enter" [active] [ref=e9] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | // Task 4.14: layout measurements in real Chromium at 320 x 568 and 375 x 667 (Requirements 7.1 to 7.5, 7.7, 16.9, 19.4).
+  2   | // Screenshots go to the proof folder as artifacts. They are NOT human observation: RENDERER-PROOF.md stays PENDING.
+  3   | import { expect, test, type Page } from '@playwright/test';
+  4   | import * as path from 'node:path';
+  5   | import { LAUNCH_SET } from '../src/missing-reel/cases/index';
+  6   | 
+  7   | const PROOF_DIR = path.resolve(process.cwd(), '.kiro/specs/the-missing-reel/proof');
+  8   | const MIN_HIT = 44;
+  9   | const MIN_GAP = 8;
+  10  | const EPS = 0.5;
+  11  | 
+  12  | interface Box { label: string; left: number; top: number; right: number; bottom: number; w: number; h: number }
+  13  | 
+  14  | /** Forces the reported GPU string so the quality monitor either latches low (software) or never does (hardware). */
+  15  | async function stubRenderer(page: Page, tier: 'standard' | 'low'): Promise<void> {
+  16  |   const name = tier === 'low' ? 'Google SwiftShader' : 'ANGLE (Test Hardware GPU)';
+  17  |   await page.addInitScript((renderer) => {
+  18  |     for (const proto of [WebGL2RenderingContext.prototype, WebGLRenderingContext.prototype]) {
+  19  |       const orig = proto.getParameter;
+  20  |       proto.getParameter = function (this: WebGLRenderingContext, p: number) {
+  21  |         if (p === 0x9246 || p === 0x1f01) return renderer;
+  22  |         return orig.call(this, p);
+  23  |       };
+  24  |     }
+  25  |   }, name);
+  26  | }
+  27  | 
+  28  | /** Every visible, unoccluded interactive control (plus the Grip, which is a pointer hit area). */
+  29  | async function controls(page: Page): Promise<Box[]> {
+  30  |   return page.evaluate(() => {
+  31  |     const sel = 'button, textarea, input, select, a[href], [role="button"], .grip';
+  32  |     const out: Box[] = [];
+  33  |     for (const el of Array.from(document.querySelectorAll<HTMLElement>(sel))) {
+  34  |       if (el.closest('.sr-only')) continue;
+  35  |       const r = el.getBoundingClientRect();
+  36  |       if (r.width === 0 || r.height === 0) continue;
+  37  |       const cs = getComputedStyle(el);
+  38  |       if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+  39  |       const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  40  |       if (!top || !(el === top || el.contains(top) || top.contains(el))) continue; // covered by an overlay
+  41  |       const label = `${el.tagName.toLowerCase()}.${el.className.toString().trim().split(/\s+/).join('.')}` +
+  42  |         `"${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 24)}"`;
+  43  |       out.push({ label, left: r.left, top: r.top, right: r.right, bottom: r.bottom, w: r.width, h: r.height });
+  44  |     }
+  45  |     return out;
+  46  |   });
+  47  | }
+  48  | 
+  49  | /** Returns human-readable violations for size, spacing and on-screen position. */
+  50  | function violations(boxes: Box[], vp: { width: number; height: number }): string[] {
+  51  |   const bad: string[] = [];
+  52  |   for (const b of boxes) {
+  53  |     if (b.w < MIN_HIT - EPS || b.h < MIN_HIT - EPS) bad.push(`size ${b.w.toFixed(1)}x${b.h.toFixed(1)} < 44: ${b.label}`);
+  54  |     if (b.left < -EPS || b.top < -EPS || b.right > vp.width + EPS || b.bottom > vp.height + EPS) {
+  55  |       bad.push(`off-screen (${b.left.toFixed(0)},${b.top.toFixed(0)},${b.right.toFixed(0)},${b.bottom.toFixed(0)}): ${b.label}`);
+  56  |     }
+  57  |   }
+  58  |   for (let i = 0; i < boxes.length; i++) {
+  59  |     for (let j = i + 1; j < boxes.length; j++) {
+  60  |       const a = boxes[i]!, b = boxes[j]!;
+  61  |       const gap = Math.max(a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom);
+  62  |       if (gap < MIN_GAP - EPS) bad.push(`gap ${gap.toFixed(1)} < 8 between ${a.label} and ${b.label}`);
+  63  |     }
+  64  |   }
+  65  |   return bad;
+  66  | }
+  67  | 
+  68  | async function expectLayout(page: Page, state: string): Promise<Box[]> {
+  69  |   const vp = page.viewportSize()!;
+  70  |   const boxes = await controls(page);
+  71  |   expect(boxes.length, `${state}: found controls`).toBeGreaterThan(0);
+  72  |   expect(violations(boxes, vp), `${state}: control size, gap, bounds`).toEqual([]);
+  73  |   const overflow = await page.evaluate(() => ({
+  74  |     sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight,
+  75  |     iw: window.innerWidth, ih: window.innerHeight,
+  76  |     bw: document.body.scrollWidth, bh: document.body.scrollHeight,
+  77  |   }));
+  78  |   expect(overflow.sw, `${state}: horizontal overflow`).toBeLessThanOrEqual(overflow.iw);
+  79  |   expect(overflow.sh, `${state}: vertical overflow`).toBeLessThanOrEqual(overflow.ih);
+  80  |   expect(overflow.bw, `${state}: body horizontal overflow`).toBeLessThanOrEqual(overflow.iw);
+  81  |   expect(overflow.bh, `${state}: body vertical overflow`).toBeLessThanOrEqual(overflow.ih);
+  82  |   return boxes;
+  83  | }
+  84  | 
+  85  | async function enterAndStart(page: Page, caseId: string): Promise<void> {
+  86  |   await page.goto(`/missing-reel.html?case=${caseId}`);
+> 87  |   await page.locator('#reel-entry').getByRole('button', { name: 'Enter' }).click();
+      |                                                                            ^ TimeoutError: locator.click: Timeout 8000ms exceeded.
+  88  |   await page.locator('#reel-intro').getByRole('button', { name: 'Start' }).click();
+  89  |   await expect(page.locator('#reel-dock')).toBeVisible();
+  90  | }
+  91  | 
+  92  | const slotNames = (page: Page): Promise<string[]> => page.locator('.slot .frame-body .stamp-name').allTextContents();
+  93  | 
+  94  | /** Reorders to the solution with select + Step buttons (no lever pull). */
+  95  | async function solveViaUi(page: Page, c: (typeof LAUNCH_SET)[number]): Promise<void> {
+  96  |   const name = (f: string): string => c.stamps[f]!.spokenName;
+  97  |   for (let target = 0; target < 4; target++) {
+  98  |     const want = name(c.solution[target]!);
+  99  |     let at = (await slotNames(page)).indexOf(want);
+  100 |     if (at === target) continue;
+  101 |     await page.locator('.slot .frame-body').nth(at).click();
+  102 |     while (at > target) {
+  103 |       await page.locator('.ctl.step').first().click();
+  104 |       at--;
+  105 |     }
+  106 |   }
+  107 | }
+  108 | 
+  109 | async function state(page: Page): Promise<{ cut: string[]; selected: number; feedback: string; cited: number; compare: string[] }> {
+  110 |   return {
+  111 |     cut: await slotNames(page),
+  112 |     selected: await page.locator('.slot .frame-body').evaluateAll((els) => els.findIndex((e) => e.getAttribute('aria-pressed') === 'true')),
+  113 |     feedback: (await page.locator('#reel-feedback .feedback-text').textContent()) ?? '',
+  114 |     cited: await page.locator('.frame-body.is-cited').count(),
+  115 |     compare: await page.locator('#reel-feedback .compare-button').allTextContents(),
+  116 |   };
+  117 | }
+  118 | 
+  119 | for (const c of LAUNCH_SET) {
+  120 |   test.describe(`layout ${c.caseId}`, () => {
+  121 |     test('controls meet size, gap, dock and overflow limits in every state; rotation preserves state', async ({ page }) => {
+  122 |       page.setDefaultTimeout(8000);
+  123 |       const vp = page.viewportSize()!;
+  124 |       await page.goto(`/missing-reel.html?case=${c.caseId}`);
+  125 | 
+  126 |       await expectLayout(page, 'entry');
+  127 |       await page.locator('#reel-entry').getByRole('button', { name: 'Enter' }).click();
+  128 |       await expectLayout(page, 'intro');
+  129 |       await page.locator('#reel-intro').getByRole('button', { name: 'Start' }).click();
+  130 |       await expect(page.locator('#reel-dock')).toBeVisible();
+  131 | 
+  132 |       // Playing: strip, Grips, Move, Steps, Undo, Lever, HUD.
+  133 |       const playing = await expectLayout(page, 'playing');
+  134 |       const labels = playing.map((b) => b.label).join('\n');
+  135 |       expect(playing.filter((b) => b.label.startsWith('button.frame-body')).length).toBe(4);
+  136 |       expect(playing.filter((b) => b.label.includes('.grip')).length).toBe(4);
+  137 |       expect(labels).toContain('move-toggle');
+  138 |       expect(playing.filter((b) => b.label.includes('.step')).length).toBe(2);
+  139 |       expect(labels).toContain('.undo');
+  140 |       expect(labels).toContain('.lever');
+  141 | 
+  142 |       // Dock <= 40% of the viewport height (227 px at 320 x 568).
+  143 |       const dock = await page.locator('#reel-dock').boundingBox();
+  144 |       expect(dock).not.toBeNull();
+  145 |       expect(dock!.height, `dock ${dock!.height}px of ${vp.height}px`).toBeLessThanOrEqual(vp.height * 0.4);
+  146 |       if (vp.height === 568) expect(dock!.height).toBeLessThanOrEqual(227);
+  147 |       test.info().annotations.push({ type: 'dock', description: `${dock!.height}px at ${vp.width}x${vp.height}` });
+  148 | 
+  149 |       // HUD menus: Cases list and help panel.
+  150 |       await page.locator('#reel-hud button', { hasText: 'Cases' }).click();
+  151 |       await expectLayout(page, 'cases list open');
+  152 |       await page.locator('#reel-hud button', { hasText: 'Cases' }).click();
+  153 |       await page.locator('#reel-hud .hud-help').click();
+  154 |       await expectLayout(page, 'help open');
+  155 |       await page.locator('#reel-hud .hud-help').click();
+  156 | 
+  157 |       // Wrong cut: feedback plus Compare buttons, and the feedback must not cover the dock.
+  158 |       await page.locator('.lever').click();
+  159 |       await expect(page.locator('#reel-feedback')).toBeVisible();
+  160 |       await expect(page.locator('#reel-feedback .compare-button')).toHaveCount(2);
+  161 |       const afterWrong = await expectLayout(page, 'wrong cut with Compare');
+  162 |       expect(afterWrong.filter((b) => b.label.includes('compare-button')).length).toBe(2);
+  163 |       const fb = await page.locator('#reel-feedback').boundingBox();
+  164 |       expect(fb!.y + fb!.height, 'feedback sits above the dock').toBeLessThanOrEqual(dock!.y + 0.5);
+  165 |       const hudBox = await page.locator('#reel-hud').boundingBox();
+  166 |       expect(fb!.y, 'feedback clear of the HUD').toBeGreaterThanOrEqual(hudBox!.y + hudBox!.height - 0.5);
+  167 | 
+  168 |       // Rotation keeps Cut, Selected_Frame and feedback (Requirement 7.7).
+  169 |       await page.locator('.compare-button').first().click();
+  170 |       const before = await state(page);
+  171 |       expect(before.feedback).not.toBe('');
+  172 |       expect(before.cited).toBe(2);
+  173 |       await page.setViewportSize({ width: vp.height, height: vp.width });
+  174 |       await page.waitForTimeout(150);
+  175 |       expect(await state(page)).toEqual(before);
+  176 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  177 |       await page.setViewportSize(vp);
+  178 |       await page.waitForTimeout(150);
+  179 |       expect(await state(page)).toEqual(before);
+  180 |       await expectLayout(page, 'after rotating back');
+  181 | 
+  182 |       // Solve through the UI, then check the result view and the inspector.
+  183 |       await solveViaUi(page, c);
+  184 |       await page.locator('.lever').click();
+  185 |       const result = page.locator('#reel-result');
+  186 |       await expect(result.getByRole('heading', { name: c.title })).toBeVisible({ timeout: 45_000 });
+  187 |       await expectLayout(page, 'result');
+```
