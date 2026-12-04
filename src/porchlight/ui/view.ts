@@ -56,7 +56,7 @@ export function mountView(
   // Baked facade image under the live art; Practice (crop) keeps the self-contained flat art.
   const baked = !crop;
   house.innerHTML =
-    (baked ? '<img class="facade" src="/porchlight/facade.webp" alt="" aria-hidden="true" draggable="false" decoding="async">' : '') +
+    (baked ? '<img class="facade" src="/porchlight/facade.webp" alt="" aria-hidden="true" draggable="false" fetchpriority="high">' : '') +
     renderHouse({ board, visuals: visualsFor(board, initial, st0), exceeded: exceeded0 }, { baked });
   const fx = mountFx(house, board);
   if (crop) house.querySelectorAll('svg').forEach((el) => el.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`));

@@ -16,6 +16,7 @@ import type { ControllerContext, ResultPart } from './controller';
 export interface ResultOptions {
   /** Puzzle_Number for the share line. Omit (or 'reference') for the Reference and Recovery boards. */
   puzzle?: number | 'reference';
+  collection?: boolean;
 }
 
 export const PRACTICE_LABEL = 'Practice';
@@ -70,13 +71,15 @@ export function createResultPart(opts: ResultOptions = {}): ResultPart {
       if (line) {
         const t = doc.createElement('p');
         t.className = 'result-text';
-        t.textContent = line;
+        t.textContent = opts.collection ? line.replace('Porchlight #', 'Collection #') : line;
         host.appendChild(t);
-        const slot = doc.createElement('div');
-        slot.className = 'share-slot';
-        slot.dataset['shareSlot'] = '';
-        host.appendChild(slot);
-        mountShare(slot, line);
+        if (!opts.collection) {
+          const slot = doc.createElement('div');
+          slot.className = 'share-slot';
+          slot.dataset['shareSlot'] = '';
+          host.appendChild(slot);
+          mountShare(slot, line, spentMarks(run.record));
+        }
       }
 
       if (run.record.outcome === 'lost') {

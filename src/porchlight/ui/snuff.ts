@@ -32,19 +32,20 @@ export function placeControl(
   viewport: { w: number; h: number },
   avoid: readonly Box[],
 ): { side: Side; left: number; top: number } {
+  const gap = 6;
   const at = (side: Side): { left: number; top: number } => {
     const clamp = (v: number, max: number): number => Math.max(0, Math.min(v, max));
     const cx = clamp((anchor.left + anchor.right) / 2 - size.w / 2, viewport.w - size.w);
     const cy = clamp((anchor.top + anchor.bottom) / 2 - size.h / 2, viewport.h - size.h);
     switch (side) {
       case 'below':
-        return { left: cx, top: anchor.bottom };
+        return { left: cx, top: anchor.bottom + gap };
       case 'above':
-        return { left: cx, top: anchor.top - size.h };
+        return { left: cx, top: anchor.top - size.h - gap };
       case 'right':
-        return { left: anchor.right, top: cy };
+        return { left: anchor.right + gap, top: cy };
       default:
-        return { left: anchor.left - size.w, top: cy };
+        return { left: anchor.left - size.w - gap, top: cy };
     }
   };
   const fits = (p: { left: number; top: number }): boolean => {
@@ -52,7 +53,8 @@ export function placeControl(
     if (b.left < 0 || b.top < 0 || b.right > viewport.w || b.bottom > viewport.h) return false;
     return !avoid.some((a) => overlaps(a, b));
   };
-  for (const side of SNUFF_SIDES) {
+  const sides = viewport.w >= 1024 ? (['left', 'right', 'below', 'above'] as const) : SNUFF_SIDES;
+  for (const side of sides) {
     const p = at(side);
     if (fits(p)) return { side, ...p };
   }
@@ -98,7 +100,7 @@ export function createSnuffPart(): SnuffPart {
     control.removeAttribute('aria-label');
   }
 
-  function activate(kind: 'pointerdown' | 'click' | 'key', target: Element, repeat: boolean): void {
+  function activate(kind: 'click' | 'key', target: Element, repeat: boolean): void {
     if (!ctx || !anchor || !control) return;
     const pos = anchor;
     const sent = ctx.gesture({ kind, target, repeat }, { t: 'snuff', pos });
@@ -114,10 +116,6 @@ export function createSnuffPart(): SnuffPart {
     b.type = 'button';
     b.className = 'snuff-confirm';
     b.setAttribute('data-snuff-control', '');
-    b.addEventListener('pointerdown', (e) => {
-      if ((e as PointerEvent).button) return;
-      activate('pointerdown', b, false);
-    });
     b.addEventListener('click', (e) => {
       if ((e as MouseEvent).detail === 0) activate('key', b, heldKey);
       else activate('click', b, false);
@@ -132,6 +130,7 @@ export function createSnuffPart(): SnuffPart {
   }
 
   function remove(): void {
+    if (anchor) ctx?.windowEl(anchor)?.removeAttribute('data-snuff-selected');
     control?.remove();
     control = null;
     anchor = null;
@@ -144,12 +143,18 @@ export function createSnuffPart(): SnuffPart {
     },
     open(pos, via) {
       if (!ctx) return;
+      if (anchor && anchor.r === pos.r && anchor.c === pos.c) {
+        if (via === 'key') control?.focus();
+        return;
+      }
       if (!control) {
         control = build();
         ctx.mounts.snuff.appendChild(control);
       }
       const moved = anchor !== null && posKey(anchor.r, anchor.c) !== posKey(pos.r, pos.c);
+      if (anchor) ctx.windowEl(anchor)?.removeAttribute('data-snuff-selected');
       anchor = pos;
+      ctx.windowEl(pos)?.setAttribute('data-snuff-selected', '');
       control.dataset['r'] = String(pos.r);
       control.dataset['c'] = String(pos.c);
       refreshLabel();

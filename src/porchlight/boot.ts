@@ -245,7 +245,16 @@ function runRecord(run: RunState, date: string, premiseSeen: boolean, muted: boo
 export function boot(root: HTMLElement): Controller {
   const kind = routeFor(location.search);
   const now = currentNow();
-  const plan = resolveStart(kind, now);
+  const nightParam = new URLSearchParams(location.search).get('night') ?? '';
+  const archive = kind === 'daily' && /^\d+$/.test(nightParam) ? CALENDAR[Number(nightParam) - 1] : undefined;
+  const plan: StartPlan = archive ? {
+    legacy: false,
+    setup: { ...setupForNight(archive, archive.date, archive.night), imprint: `Collection #${archive.night} · ${formatDate(archive.date)}` },
+    premiseSeen: true,
+    muted: false,
+    today: utcDateString(now),
+    stale: false,
+  } : resolveStart(kind, now);
   const setup = plan.setup;
   const review = new URLSearchParams(location.search).get('review') === '1';
   let premiseSeen = plan.premiseSeen;
@@ -273,8 +282,32 @@ export function boot(root: HTMLElement): Controller {
   const helpBtn = root.querySelector<HTMLButtonElement>('.controls button')!;
   helpBtn.addEventListener('click', () => help.open(helpBtn));
 
+  if (kind === 'daily') {
+    const collection = document.createElement('dialog');
+    collection.className = 'house-collection';
+    collection.setAttribute('aria-labelledby', 'collection-title');
+    collection.innerHTML =
+      '<form action="./" method="get"><h2 id="collection-title">House collection</h2>' +
+      '<p>Browse the calendar. Your daily run is kept separate.</p>' +
+      `<label for="collection-night">House number (1–${CALENDAR.length})</label>` +
+      `<input id="collection-night" name="night" type="number" min="1" max="${CALENDAR.length}" value="${archive?.night ?? dailyNightFor(plan.today).night}" required>` +
+      '<div class="collection-actions"><button type="submit">Open house</button><a href="./">Today’s house</a></div>' +
+      '<button type="button" class="collection-close" aria-label="Close collection">×</button></form>';
+    collection.querySelector('.collection-close')?.addEventListener('click', () => collection.close());
+    root.appendChild(collection);
+
+    const browse = document.createElement('button');
+    browse.type = 'button';
+    browse.className = 'collection-toggle';
+    browse.textContent = 'Houses';
+    browse.setAttribute('aria-haspopup', 'dialog');
+    browse.addEventListener('click', () => collection.showModal());
+    root.querySelector('.controls')?.appendChild(browse);
+  }
+
   // Save before anything plays (Requirement 6.14). A Legacy_Run keeps writing its v1 record (Requirement 14.9).
   const persist = (run: RunState): void => {
+    if (archive) return;
     if (plan.legacy) {
       const v1: SaveData = {
         v: 1,
@@ -314,7 +347,7 @@ export function boot(root: HTMLElement): Controller {
   // The date changed while the page was open (Requirement 14.3): offer today's puzzle on the next visibility change.
   let dateRolled = false;
   const syncSwitch = (run: RunState): void => {
-    switchBtn.hidden = !(plan.legacy ? run.record.outcome === 'escaped' : plan.stale || dateRolled);
+    switchBtn.hidden = !!archive || !(plan.legacy ? run.record.outcome === 'escaped' : plan.stale || dateRolled);
   };
 
   // Sound: starts only after the first user interaction; init failure continues silently (Requirements 13.7, 13.8).
@@ -367,7 +400,7 @@ export function boot(root: HTMLElement): Controller {
     controller.use({
       pencil: createPencil(),
       snuff: createSnuffPart(),
-      result: createResultPart({ puzzle: setup.puzzle }),
+      result: createResultPart({ puzzle: setup.puzzle, collection: !!archive }),
       doorMarks: createDoorMarks(),
       scene,
     });
